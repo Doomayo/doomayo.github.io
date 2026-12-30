@@ -113,33 +113,46 @@
       </div>
     </section>
 
-    <!-- 4. Featured Project — Pinned Scroll Section on Desktop, Stacked on Mobile / Reduced Motion (Dark) -->
+    <!-- 4. Featured Project — Pinned Stage on Desktop (>=900×700 & fits), Stacked Otherwise (Dark) -->
     <section id="featured" class="band band--dark featured-section">
-      <div class="container">
+      <div class="container featured-intro">
         <div class="eyebrow reveal" data-i18n="featured.eyebrow">Ausgewähltes Projekt</div>
         <h2 class="section-title reveal" data-i18n="featured.title">Hirntumor-Segmentierung aus MRT-Scans</h2>
         <p class="section-lead reveal" data-i18n="featured.lead">
           Zweistufige klassische Bildverarbeitungs-Pipeline auf multimodalen BraTS-2020-MRT-Daten (FLAIR &amp; T1ce) — von der Normalisierung bis zur Dice-Evaluation.
         </p>
+      </div>
 
-        <div class="featured-layout">
-          <!-- Desktop Sticky/Pinned Visual Stage -->
-          <div class="featured-stage" aria-live="polite">
-            <div class="featured-slide is-active" data-slide="0">
-              <img src="assets/media/tumor_thumbnail.jpg" alt="MRI brain tumor segmentation overview" loading="lazy">
+      <div class="featured-pin-stage" id="featuredPinStage">
+        <div class="container featured-pin-inner">
+          <div class="featured-layout" id="featuredLayout">
+            <!-- Left Column: Visual Stage (uncropped MRI slices via object-fit: contain) -->
+            <div class="featured-stage" id="featuredStage" aria-live="polite">
+              <div class="featured-slide is-active" data-slide="0">
+                <img src="assets/media/tumor_thumbnail.jpg" alt="MRI brain tumor segmentation overview" loading="lazy">
+              </div>
+              <div class="featured-slide" data-slide="1">
+                <video class="lazy-video" muted playsinline controls preload="none" poster="assets/media/tumor_demo1_poster.jpg" data-src="assets/media/tumor_demo1.mp4" aria-label="MRI tumor segmentation demo 1"></video>
+              </div>
+              <div class="featured-slide" data-slide="2">
+                <video class="lazy-video" muted playsinline controls preload="none" poster="assets/media/tumor_demo2_poster.jpg" data-src="assets/media/tumor_demo2.mp4" aria-label="MRI tumor segmentation demo 2"></video>
+              </div>
             </div>
-            <div class="featured-slide" data-slide="1">
-              <video class="lazy-video" muted playsinline controls preload="none" poster="assets/media/tumor_demo1_poster.jpg" data-src="assets/media/tumor_demo1.mp4" aria-label="MRI tumor segmentation demo 1"></video>
-            </div>
-            <div class="featured-slide" data-slide="2">
-              <video class="lazy-video" muted playsinline controls preload="none" poster="assets/media/tumor_demo2_poster.jpg" data-src="assets/media/tumor_demo2.mp4" aria-label="MRI tumor segmentation demo 2"></video>
+
+            <!-- Right Column: Single Crossfading Step Card (or Stacked Cards when unpinned) -->
+            <div class="featured-right-col" id="featuredRightCol">
+              <div class="featured-steps" id="featuredSteps"></div>
+              <div class="featured-step-dots" id="featuredDots" aria-hidden="true">
+                <span class="featured-dot is-active" data-dot="0"></span>
+                <span class="featured-dot" data-dot="1"></span>
+                <span class="featured-dot" data-dot="2"></span>
+              </div>
             </div>
           </div>
-
-          <!-- Narrative Steps (Stacked with inline media on mobile & reduced motion) -->
-          <div class="featured-steps" id="featuredSteps"></div>
         </div>
+      </div>
 
+      <div class="container featured-cta-wrap">
         <div class="featured-cta reveal">
           <button type="button" class="btn btn--coral" id="openFeaturedBtn" data-i18n="featured.cta">Vollständige Dokumentation &amp; Demos öffnen</button>
         </div>

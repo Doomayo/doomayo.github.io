@@ -54,6 +54,7 @@
   --radius-card: 26px;
   --radius-pill: 9999px;
   --max-width: 1100px;
+  --nav-height: 56px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 400ms;
@@ -72,7 +73,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -214,7 +214,7 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  height: 56px;
+  height: var(--nav-height);
   background: rgba(43, 45, 49, 0.78);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -549,7 +549,7 @@ button {
 }
 
 /* ==========================================================================
-   4. Featured Project — Pinned Scroll Section (Desktop) / Stacked (Mobile)
+   4. Featured Project — Pinned Stage (>=900×700 & fits) / Stacked Otherwise
    ========================================================================== */
 .featured-section {
   position: relative;
@@ -562,29 +562,143 @@ button {
   max-width: 100% !important;
 }
 
+.featured-intro .section-lead {
+  margin-bottom: 32px;
+}
+
+.featured-pin-stage {
+  width: 100%;
+  background-color: var(--color-charcoal);
+}
+
+.featured-pin-inner {
+  width: 100%;
+}
+
+/* Default / Unpinned Stacked Layout (<900px wide, <700px tall, overflow, or reduced motion) */
 .featured-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 36px;
+  display: block;
+}
+
+.featured-stage,
+.featured-step-dots {
+  display: none;
+}
+
+.featured-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.featured-step {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 30px);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--surface-dark-border);
+  background: rgba(247, 247, 245, 0.04);
+}
+
+.featured-step-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-coral);
+  margin-bottom: 10px;
+}
+
+.featured-step h3 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-off-white);
+}
+
+.featured-step p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-light-grey);
+}
+
+.featured-step-media-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--surface-dark-border);
+  background: rgba(247, 247, 245, 0.03);
+}
+
+.featured-step-media-mobile img,
+.featured-step-media-mobile video {
+  width: 100%;
+  height: auto;
+  max-height: min(52svh, 340px);
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Side-by-side cards in unpinned wide-but-short desktop windows (e.g., 1190×670) */
+@media (min-width: 768px) {
+  .featured-section:not(.is-pinned) .featured-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 32px;
+    align-items: center;
+  }
+}
+
+/* Pinned Desktop Stage (enabled via JS only when >=900×700, no-reduced-motion, and content fits) */
+.featured-section.is-pinned .featured-intro .section-lead {
+  margin-bottom: 12px;
+}
+
+.featured-section.is-pinned .featured-pin-stage {
+  height: calc(100svh - var(--nav-height));
+  display: flex;
   align-items: center;
 }
 
-.featured-stage {
+.featured-section.is-pinned .featured-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  width: 100%;
+}
+
+.featured-section.is-pinned .featured-stage {
+  display: block;
   position: relative;
+  width: 100%;
+  height: min(64svh, calc(100svh - var(--nav-height) - 64px));
+  max-height: 540px;
   border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid var(--surface-dark-border);
-  background: rgba(247, 247, 245, 0.04);
-  aspect-ratio: 16 / 10;
+  background: rgba(247, 247, 245, 0.03);
   box-shadow: var(--shadow-dark);
 }
 
 .featured-slide {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
   opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 550ms var(--ease), transform 650ms var(--ease);
+  transform: scale(0.985);
+  transition: opacity 480ms var(--ease), transform 480ms var(--ease);
   pointer-events: none;
 }
 
@@ -598,92 +712,82 @@ button {
 .featured-slide video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: calc(100svh - var(--nav-height) - 92px);
+  object-fit: contain;
+  border-radius: 14px;
 }
 
-.featured-steps {
+.featured-section.is-pinned .featured-right-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: center;
 }
 
-.featured-step {
-  padding: 22px 24px;
-  border-radius: 20px;
-  border: 1px solid var(--surface-dark-border);
-  background: rgba(247, 247, 245, 0.03);
-  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+.featured-section.is-pinned .featured-steps {
+  display: grid;
+  align-items: center;
 }
 
-.featured-step-num {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-coral);
-  margin-bottom: 8px;
+.featured-section.is-pinned .featured-step {
+  grid-area: 1 / 1;
+  display: block;
+  padding: clamp(24px, 3vw, 34px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 460ms var(--ease),
+    transform 460ms var(--ease),
+    border-color 460ms var(--ease),
+    visibility 0s linear 460ms;
 }
 
-.featured-step h3 {
-  margin: 0 0 8px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--color-off-white);
+.featured-section.is-pinned .featured-step.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  border-color: var(--color-coral);
+  transition:
+    opacity 460ms var(--ease),
+    transform 460ms var(--ease),
+    border-color 460ms var(--ease),
+    visibility 0s linear 0s;
 }
 
-.featured-step p {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--color-light-grey);
+.featured-section.is-pinned .featured-step-media-mobile {
+  display: none;
 }
 
-.featured-step-media-mobile {
-  margin-top: 16px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--surface-dark-border);
-  aspect-ratio: 16 / 10;
+.featured-section.is-pinned .featured-step-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-left: 4px;
 }
 
-.featured-step-media-mobile img,
-.featured-step-media-mobile video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.featured-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(216, 218, 221, 0.28);
+  transition: transform 360ms var(--ease), opacity 360ms var(--ease), background-color 360ms var(--ease);
 }
 
-.featured-cta {
-  margin-top: 28px;
+.featured-dot.is-active {
+  background: var(--color-coral);
+  transform: scale(1.35);
 }
 
-/* Desktop pinned mode */
-@media (min-width: 900px) {
-  .featured-layout {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 48px;
-  }
-
-  .featured-step-media-mobile {
-    display: none;
-  }
-
-  .featured-section.is-pinned .featured-step {
-    opacity: 0.45;
-  }
-
-  .featured-section.is-pinned .featured-step.is-active {
-    opacity: 1;
-    border-color: var(--color-coral);
-    transform: translateX(4px);
-  }
+.featured-cta-wrap {
+  margin-top: 32px;
 }
 
-@media (max-width: 899px) {
-  .featured-stage {
-    display: none;
-  }
+.featured-section.is-pinned .featured-cta-wrap {
+  margin-top: 12px;
 }
 
 /* ==========================================================================
@@ -1347,10 +1451,11 @@ button {
     opacity: 1 !important;
     transform: none !important;
   }
-  .featured-stage {
+  .featured-stage,
+  .featured-step-dots {
     display: none !important;
   }
   .featured-step-media-mobile {
-    display: block !important;
+    display: flex !important;
   }
 }

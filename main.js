@@ -544,7 +544,9 @@
   let currentLang = localStorage.getItem("lang") === "en" ? "en" : "de";
   let revealObserver = null;
   let videoObserver = null;
-  let gsapMatchMedia = null;
+  let featuredTrigger = null;
+  let activeFeaturedIdx = 0;
+  let refreshRaf = null;
   let lastFocusedEl = null;
 
   const prefersReducedMotion = () =>
@@ -580,7 +582,7 @@
 
     setupRevealObserver(isLangSwitch);
     setupLazyVideos();
-    setupPinnedFeatured();
+    setupPinnedFeatured(true);
     updateAboutWordReveal();
   }
 
@@ -597,6 +599,7 @@
   function renderFeaturedSteps(steps) {
     const container = document.getElementById("featuredSteps");
     if (!container) return;
+    const total = String(steps.length).padStart(2, "0");
     container.innerHTML = steps
       .map((step, idx) => {
         const mobileMedia =
@@ -610,10 +613,12 @@
 
         return `
           <article class="featured-step${idx === 0 ? " is-active" : ""}" data-step="${idx}">
-            <span class="featured-step-num">${step.num}</span>
-            <h3>${escapeHtml(step.title)}</h3>
-            <p>${escapeHtml(step.text)}</p>
             ${mobileMedia}
+            <div class="featured-step-body">
+              <span class="featured-step-num">${step.num} / ${total}</span>
+              <h3>${escapeHtml(step.title)}</h3>
+              <p>${escapeHtml(step.text)}</p>
+            </div>
           </article>
         `;
       })
@@ -815,6 +820,7 @@
     if (!video || video.dataset.loaded === "true") return;
     const src = video.dataset.src;
     if (!src) return;
+    video.addEventListener("loadedmetadata", scheduleFeaturedRefresh, { once: true });
     const source = document.createElement("source");
     source.src = src;
     source.type = "video/mp4";
@@ -894,11 +900,17 @@
   }
 
   /* ========================================================================
-     GSAP SCROLLTRIGGER — PINNED FEATURED SECTION (Desktop + No Reduced Motion)
+     GSAP SCROLLTRIGGER — PINNED FEATURED STAGE (>=900×700, fits, no reduced motion)
      ======================================================================== */
+  function getNavHeight() {
+    const header = document.querySelector(".site-header");
+    return header ? header.offsetHeight : 56;
+  }
+
   function setActiveFeaturedSlide(index) {
     const slides = document.querySelectorAll(".featured-slide");
     const steps = document.querySelectorAll(".featured-step");
+    const dots = document.querySelectorAll(".featured-dot");
 
     slides.forEach((slide, i) => {
       const active = i === index;
@@ -916,54 +928,115 @@
     steps.forEach((step, i) => {
       step.classList.toggle("is-active", i === index);
     });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === index);
+    });
   }
 
-  function setupPinnedFeatured() {
-    const section = document.getElementById("featured");
-    if (!section) return;
-
-    if (gsapMatchMedia) {
-      gsapMatchMedia.revert();
-      gsapMatchMedia = null;
+  function destroyFeaturedTrigger() {
+    if (featuredTrigger) {
+      featuredTrigger.kill(true);
+      featuredTrigger = null;
     }
-    section.classList.remove("is-pinned");
+    const pinStage = document.getElementById("featuredPinStage");
+    if (pinStage && typeof window.gsap !== "undefined") {
+      window.gsap.set(pinStage, { clearProps: "all" });
+    }
+  }
+
+  function canPinFeatured(section, stageEl, rightCol) {
+    if (prefersReducedMotion()) return false;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (vw < 900 || vh < 700) return false;
+
+    const hadClass = section.classList.contains("is-pinned");
+    if (!hadClass) section.classList.add("is-pinned");
+    const available = vh - getNavHeight();
+    const contentHeight = Math.max(stageEl.offsetHeight, rightCol.offsetHeight);
+    const fits = contentHeight > 0 && contentHeight <= available - 16;
+    if (!fits && !hadClass) {
+      section.classList.remove("is-pinned");
+    }
+    return fits;
+  }
+
+  function setupPinnedFeatured(forceRebuild = false) {
+    const section = document.getElementById("featured");
+    const pinStage = document.getElementById("featuredPinStage");
+    const stageEl = document.getElementById("featuredStage");
+    const rightCol = document.getElementById("featuredRightCol");
+    if (!section || !pinStage || !stageEl || !rightCol) return;
 
     if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
+      destroyFeaturedTrigger();
+      section.classList.remove("is-pinned");
       return;
     }
 
     window.gsap.registerPlugin(window.ScrollTrigger);
-    gsapMatchMedia = window.gsap.matchMedia();
 
-    gsapMatchMedia.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
-      section.classList.add("is-pinned");
-      let activeIdx = 0;
-      setActiveFeaturedSlide(0);
+    const eligible = canPinFeatured(section, stageEl, rightCol);
 
-      const trigger = window.ScrollTrigger.create({
-        trigger: section,
-        start: "top top+=56",
-        end: "+=1400",
-        pin: true,
-        pinSpacing: true,
-        scrub: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate(self) {
-          const idx = Math.min(2, Math.floor(self.progress * 3));
-          if (idx !== activeIdx) {
-            activeIdx = idx;
-            setActiveFeaturedSlide(idx);
-          }
-        },
-      });
-
+    if (!forceRebuild && eligible && featuredTrigger) {
       window.ScrollTrigger.refresh();
+      const idx = Math.min(2, Math.max(0, Math.floor(featuredTrigger.progress * 2.9999)));
+      if (idx !== activeFeaturedIdx) {
+        activeFeaturedIdx = idx;
+        setActiveFeaturedSlide(idx);
+      }
+      return;
+    }
 
-      return () => {
-        trigger.kill();
-        section.classList.remove("is-pinned");
-      };
+    if (!forceRebuild && !eligible && !featuredTrigger) {
+      section.classList.remove("is-pinned");
+      window.ScrollTrigger.refresh();
+      return;
+    }
+
+    destroyFeaturedTrigger();
+
+    if (!eligible) {
+      section.classList.remove("is-pinned");
+      window.ScrollTrigger.refresh();
+      return;
+    }
+
+    section.classList.add("is-pinned");
+    activeFeaturedIdx = 0;
+    setActiveFeaturedSlide(0);
+
+    featuredTrigger = window.ScrollTrigger.create({
+      trigger: pinStage,
+      start: () => "top " + getNavHeight() + "px",
+      end: () => "+=" + Math.round(Math.max(1100, window.innerHeight * 1.75)),
+      pin: pinStage,
+      pinSpacing: true,
+      scrub: true,
+      invalidateOnRefresh: true,
+      onUpdate(self) {
+        const idx = Math.min(2, Math.max(0, Math.floor(self.progress * 2.9999)));
+        if (idx !== activeFeaturedIdx) {
+          activeFeaturedIdx = idx;
+          setActiveFeaturedSlide(idx);
+        }
+      },
+    });
+
+    window.ScrollTrigger.refresh();
+    if (featuredTrigger) {
+      const idx = Math.min(2, Math.max(0, Math.floor(featuredTrigger.progress * 2.9999)));
+      activeFeaturedIdx = idx;
+      setActiveFeaturedSlide(idx);
+    }
+  }
+
+  function scheduleFeaturedRefresh() {
+    if (refreshRaf) cancelAnimationFrame(refreshRaf);
+    refreshRaf = requestAnimationFrame(() => {
+      refreshRaf = null;
+      setupPinnedFeatured(false);
     });
   }
 
@@ -1043,13 +1116,43 @@
       }
     });
 
+    // Smooth anchor scrolling (kept out of CSS `html` so ScrollTrigger.refresh() measures synchronously)
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        setMenuOpen(false);
+        target.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "start",
+        });
+        history.pushState(null, "", href);
+      });
+    });
+
     window.addEventListener("scroll", onScroll, { passive: true });
+
     let resizeTimer;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-      }, 150);
+        scheduleFeaturedRefresh();
+      }, 120);
+    });
+
+    window.addEventListener("load", scheduleFeaturedRefresh);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleFeaturedRefresh);
+    }
+
+    document.querySelectorAll("#featured img").forEach((img) => {
+      if (!img.complete) {
+        img.addEventListener("load", scheduleFeaturedRefresh, { once: true });
+      }
     });
   }
 
