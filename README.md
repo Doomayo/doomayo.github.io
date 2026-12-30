@@ -1,29 +1,28 @@
-# Waheed Abdulbaki Shurbaji - Portfolio
+# Waheed Abdulbaki Shurbaji — Portfolio
 
-## Overview
-This is a personal portfolio website for me.The website showcases skills, experience, and projects in a modern, responsive interface.
+A vibrant, responsive, bilingual (DE / EN) personal portfolio showcasing Medical Informatics, Machine Learning, Medical Imaging, AI Automation, and Full-Stack Software Engineering work.
 
-## Features
--   **Multi-language Support**: Fully localized in German (DE), English (EN), and Arabic (AR) with RTL support.
--   **Dark/Light Mode**: Toggleable theme with persistent preference storage.
--   **Responsive Design**: Optimized for mobile, tablet, and desktop viewports using Tailwind CSS.
--   **Interactive Elements**: Smooth scrolling, animations, glassmorphism effects, and modal views for project details and contact information.
+## Highlights
+- **Vibrant Dual-Theme Design**: Deep midnight dark mode and luminous light mode with animated mesh orbs, glassmorphism surfaces, and persistent preference storage.
+- **Interactive Animations**: Scroll-progress gradient bar, `IntersectionObserver` scroll-reveal choreography, cursor-tracking spotlight glow with subtle 3D card tilt, animated conic-gradient avatar ring, and a mouse-reactive constellation canvas.
+- **Bilingual Support (DE / EN)**: Seamless switching between German and English across all sections, modals, and filters.
+- **Filterable Project Showcase**: 6 featured projects with category filtering (`All`, `AI & Automation`, `Medical & Health-IT`, `Software & Games`), detailed project modals, embedded PDF documentation, demo video playback, and an image lightbox.
+- **Updated Profile**: Includes Education, Experience (UKSH, Hotel Kaiserhof Lübeck, BAADER, PC-Service), expanded Tech Stack, and recent projects (Autonomous n8n AI Job Agent, Polar H10 & DGT LiveChess Biometric Monitor, Shaghil Mokhak Trivia & Charades App).
 
 ## Tech Stack
--   **HTML5**: Semantic structure.
--   **Tailwind CSS**: Utility-first CSS framework for styling.
--   **JavaScript (Vanilla)**: Logic for translations, theme toggling, and interactivity.
--   **FontAwesome**: Icons.
--   **Google Fonts**: "Outfit" typeface.
+- **HTML5** & **Tailwind CSS** (CDN, zero build step)
+- **Vanilla JavaScript** (i18n, theme management, canvas animation, modals, filtering)
+- **Google Fonts**: `Outfit` & `JetBrains Mono`
+- **Font Awesome 6.5**
 
-## Project Structure
--   `index.html`: The main entry point containing all structure, styles, and logic.
--   `IMG_1039.jpeg`: Personal profile image.
+## Local Preview
+Serve the directory with any static server (or open `index.html` directly):
 
-## Setup
-Simply open `index.html` in any modern web browser to view the portfolio. No build step is required as Tailwind is loaded via CDN for this standalone version.
+```bash
+python3 -m http.server 8000
+```
 
 ## Contact
--   **Phone**: +49 170 4358307
--   **Email**: waheedhotspot@gmail.com
--   **Location**: Warendorpstr., 23554 Lübeck
+- **Website**: https://abdulbakishurbaji.com
+- **Email**: waheedshurbaji@icloud.com
+- **Location**: Lübeck, Schleswig-Holstein, Germany
