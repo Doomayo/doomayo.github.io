@@ -123,27 +123,38 @@
         placeholderTag: "PLACEHOLDER",
         items: [
           {
-            id: "tumor",
+            id: "polar-chess",
             span: "bento-card--wide",
-            tag: "Medical Imaging • BraTS 2020",
-            title: "Hirntumor-Segmentierung aus MRT-Scans",
+            tag: "Translationale Psychiatrie • Biosignale • macOS",
+            title: "Chess Meets Science — Multimodale Schach-Biometrie-Plattform",
             shortDesc:
-              "Zweistufige klassische Segmentierungs-Pipeline für Ödem (FLAIR) und Tumor (T1ce) mit Region Growing, Morphologie und Dice-Evaluation.",
+              "Echtzeit-FastAPI- & macOS-Plattform zur Synchronisation von 4 Polar-H10-EKG-/HRV-Sensoren, 4-Kanal-PLUX-EDA und 2 elektronischen DGT-Schachbrettern.",
             longDesc:
-              "Gruppenprojekt in der Medizinischen Bildverarbeitung (Gruppe C, Universität zu Lübeck). Die Pipeline vereinheitlicht MRT-Intensitäten per 1.–99.-Perzentil-Clipping und Min-Max-Normalisierung, isoliert das Ödem in FLAIR-Scans mittels Seed-Extraktion, Region Growing und morphologischer Operatoren, überträgt die ROI auf T1ce und fusioniert zwei Tumorsegmentierungs-Durchläufe. Evaluiert auf BraTS-2020-Fällen per Dice-Koeffizient (Tumor: 0,8–0,9).",
-            tech: "FLAIR / T1ce MRT • Region Growing • Morphologie • BraTS 2020 • Dice-Score",
+              "Entwickelt für die Studie ‚Chess Meets Science‘ der Klinik für Psychiatrie und Psychotherapie (Translationale Psychiatrie, Universität zu Lübeck / UKSH) in Kooperation mit dem Lübecker Schachverein (LSV). Während Schnellschach-Partien (10+5) verankert die Plattform bis zu 4 Polar-H10-BLE-Brustgurte (130 Hz EKG, 200 Hz 3-Achsen-Beschleunigung, HR/RR, laufende HRV RMSSD/SDNN), 4-Kanal-PLUX-Hautleitfähigkeit (50 Hz, 16-Bit) sowie 2 elektronische DGT-Schachbretter samt Uhren (nativer 9600-Baud-Direct-USB-Binärtreiber 0x8E + LiveChess-WebSocket) auf einer gemeinsamen monotonen Host-Uhr — trennt kognitive Bedenkzeit von physischer Zugausführung und exportiert zugsynchronisierte Pre5s/Think/Post5s-CSVs sowie annotierte PGNs.",
+            tech: "Python 3.13 • FastAPI • WebSockets • Bleak BLE • PLUX EDA • PySerial DGT USB • python-chess • PyObjC macOS",
             highlights: [
-              "1.–99.-Perzentil-Clipping und Min-Max-Normalisierung [0, 255]",
-              "FLAIR-Ödemsegmentierung (Seeds 253–255, Region Growing, Opening/Closing/Fillhole/Erosion)",
-              "T1ce-Tumorkern-Segmentierung mit Fusion; Tumor-Dice-Score 0,8–0,9 auf BraTS 2020",
+              "Paralleles 4-Spieler-Streaming: Polar H10 (130 Hz EKG, 200 Hz ACC, HR/RR/HRV) + 4-Kanal-PLUX-EDA (50 Hz) auf time.monotonic_ns() (~2–3,5 ms Taktstabilität)",
+              "Nativer Direct-USB-Binärtreiber für DGT-Bretter & Uhren (0x86/0x8E/0x8D) mit Trennung von kognitiver Denkzeit und physischer Hand-Transit-Zeit",
+              "Standalone-macOS-Cocoa-App (.app/.dmg) mit LAN-Live-Dashboard, 60-s-Signaltest und zugsynchronisierten CSV-/PGN-Exporten (6,33 % Ø CPU im 15-Min.-Volllasttest)",
             ],
-            cover: "assets/media/tumor_thumbnail.jpg",
-            pdf: "MedizinischeBildverarbeitung_GruppeC.pdf",
-            videos: [
-              { src: "assets/media/tumor_demo1.mp4", poster: "assets/media/tumor_demo1_poster.jpg", label: "Segmentierungs-Demo 1" },
-              { src: "assets/media/tumor_demo2.mp4", poster: "assets/media/tumor_demo2_poster.jpg", label: "Segmentierungs-Demo 2" },
+            cover: "assets/media/chess_dashboard_live.jpg",
+            pdf: null,
+            videos: [],
+            images: [
+              {
+                src: "assets/media/chess_dashboard_live.jpg",
+                alt: "Live Dual-Board DGT E-Board #1 & #2 + Polar H10 Synchronized Move Monitor (Denkzeit vs. Hand-Transit)",
+                wide: true,
+              },
+              {
+                src: "assets/media/chess_lab_setup.jpg",
+                alt: "4-Spieler-Messaufbau der CBBM-/LSV-Studie (2 DGT-Bretter & Uhren, 4 Polar H10, 4 Kameras & Live-Workstation)",
+              },
+              {
+                src: "assets/media/chess_use_case_diagram.jpg",
+                alt: "Systemarchitektur & Use-Case-Diagramm der multimodalen Messplattform",
+              },
             ],
-            images: [],
           },
           {
             id: "kis",
@@ -191,8 +202,31 @@
             ],
           },
           {
-            id: "job-agent",
+            id: "tumor",
             span: "bento-card--wide",
+            tag: "Medical Imaging • BraTS 2020",
+            title: "Hirntumor-Segmentierung aus MRT-Scans",
+            shortDesc:
+              "Zweistufige klassische Segmentierungs-Pipeline für Ödem (FLAIR) und Tumor (T1ce) mit Region Growing, Morphologie und Dice-Evaluation.",
+            longDesc:
+              "Gruppenprojekt in der Medizinischen Bildverarbeitung (Gruppe C, Universität zu Lübeck). Die Pipeline vereinheitlicht MRT-Intensitäten per 1.–99.-Perzentil-Clipping und Min-Max-Normalisierung, isoliert das Ödem in FLAIR-Scans mittels Seed-Extraktion, Region Growing und morphologischer Operatoren, überträgt die ROI auf T1ce und fusioniert zwei Tumorsegmentierungs-Durchläufe. Evaluiert auf BraTS-2020-Fällen per Dice-Koeffizient (Tumor: 0,8–0,9).",
+            tech: "FLAIR / T1ce MRT • Region Growing • Morphologie • BraTS 2020 • Dice-Score",
+            highlights: [
+              "1.–99.-Perzentil-Clipping und Min-Max-Normalisierung [0, 255]",
+              "FLAIR-Ödemsegmentierung (Seeds 253–255, Region Growing, Opening/Closing/Fillhole/Erosion)",
+              "T1ce-Tumorkern-Segmentierung mit Fusion; Tumor-Dice-Score 0,8–0,9 auf BraTS 2020",
+            ],
+            cover: "assets/media/tumor_thumbnail.jpg",
+            pdf: "MedizinischeBildverarbeitung_GruppeC.pdf",
+            videos: [
+              { src: "assets/media/tumor_demo1.mp4", poster: "assets/media/tumor_demo1_poster.jpg", label: "Segmentierungs-Demo 1" },
+              { src: "assets/media/tumor_demo2.mp4", poster: "assets/media/tumor_demo2_poster.jpg", label: "Segmentierungs-Demo 2" },
+            ],
+            images: [],
+          },
+          {
+            id: "job-agent",
+            span: "bento-card--half",
             tag: "KI-Automatisierung • Externes Repo",
             title: "Automatisierte Bewerbungs- & CV-Pipeline",
             shortDesc:
@@ -209,26 +243,6 @@
             pdf: null,
             videos: [],
             images: [{ src: "assets/media/job_pipeline_cover.jpg", alt: "Automatisierte Bewerbungs- & CV-Pipeline Workflow" }],
-          },
-          {
-            id: "polar-chess",
-            span: "bento-card--half",
-            tag: "Biosignale • Externes Repo",
-            title: "Polar H10 & DGT LiveChess Monitor",
-            shortDesc:
-              "Synchronisierte Erfassung von Polar-H10-EKG-/Herzfrequenzdaten und Plux-Biosignalen mit elektronischen Schachzügen.",
-            longDesc:
-              "Multimodales Python-Forschungsprojekt (Code liegt außerhalb dieses Website-Repositories) zur gleichzeitigen Aufzeichnung von Polar-H10-BLE-PMD-Datenströmen, Plux-Sensoren und DGT-LiveChess-Zügen inklusive Latenz-Kalibrierung und Timing-Analyse.",
-            tech: "Python • Polar H10 BLE PMD • Plux • DGT LiveChess",
-            highlights: [
-              "Echtzeit-Dekodierung physiologischer Datenströme (Polar H10 & Plux)",
-              "Synchronisation mit DGT-LiveChess-Zügen und Latenz-Analyse",
-              "Hinweis: Quellcode und Screenshots befinden sich in einem separaten Projekt",
-            ],
-            cover: "assets/media/polar_chess_cover.jpg",
-            pdf: null,
-            videos: [],
-            images: [{ src: "assets/media/polar_chess_cover.jpg", alt: "Polar H10 & DGT LiveChess Biometrie-Monitor" }],
           },
           {
             id: "shaghil-mokhak",
@@ -387,27 +401,38 @@
         placeholderTag: "PLACEHOLDER",
         items: [
           {
-            id: "tumor",
+            id: "polar-chess",
             span: "bento-card--wide",
-            tag: "Medical Imaging • BraTS 2020",
-            title: "Brain Tumor Segmentation from MRI Scans",
+            tag: "Translational Psychiatry • Biosignals • macOS",
+            title: "Chess Meets Science — Multimodal Chess Biometrics Platform",
             shortDesc:
-              "Two-stage classical segmentation pipeline for edema (FLAIR) and tumor core (T1ce) using region growing, morphology, and Dice evaluation.",
+              "Real-time FastAPI & macOS platform synchronizing 4 Polar H10 ECG/HRV straps, 4-channel PLUX EDA, and 2 DGT Electronic Chessboards for cognitive stress research.",
             longDesc:
-              "University of Lübeck Medical Image Processing group project (Group C). Standardizes MRI intensities via 1st–99th percentile clipping and Min-Max normalization, isolates hyperintense edema in FLAIR via seed extraction, region growing, and morphological operators, crops the ROI on T1ce, and fuses two tumor segmentation passes. Evaluated on BraTS 2020 cases with Dice coefficient (0.8–0.9 on tumor core).",
-            tech: "FLAIR / T1ce MRI • Region Growing • Morphology • BraTS 2020 • Dice Score",
+              "Built for the 'Chess Meets Science' study at the Department of Psychiatry and Psychotherapy (Translational Psychiatry, University of Lübeck / UKSH) in collaboration with Lübecker Schachverein (LSV). Across rapid chess tournaments (10+5), the platform anchors up to 4 Polar H10 BLE straps (130 Hz ECG, 200 Hz 3-axis accelerometer, HR/RR, rolling HRV RMSSD/SDNN), 4-channel PLUX electrodermal activity (50 Hz, 16-bit), and 2 physical DGT Electronic Chessboards & Clocks (native 9600-baud Direct USB 0x8E binary driver + LiveChess WebSocket fallback) onto a single host monotonic clock — separating cognitive think time from physical hand-transit delay and exporting move-aligned Pre5s/Think/Post5s CSVs and annotated PGNs.",
+            tech: "Python 3.13 • FastAPI • WebSockets • Bleak BLE • PLUX EDA • PySerial DGT USB • python-chess • PyObjC macOS",
             highlights: [
-              "1st–99th percentile clipping and Min-Max normalization to [0, 255]",
-              "FLAIR edema isolation (seeds 253–255, region growing, opening/closing/fill-hole/erosion)",
-              "T1ce tumor core extraction with fusion; 0.8–0.9 tumor Dice score on BraTS 2020",
+              "Concurrent 4-player biometric streaming: Polar H10 (130 Hz ECG, 200 Hz ACC, HR/RR/HRV) + 4-channel PLUX 50 Hz EDA aligned on time.monotonic_ns() (~2–3.5 ms clock stability)",
+              "Native Direct USB binary DGT E-Board & Clock driver (0x86/0x8E/0x8D) separating cognitive deliberation time from physical piece-transit delay",
+              "Packaged as a standalone macOS Cocoa .app/.dmg with LAN live dashboard, 60 s pre-session signal check, and move-locked CSV/PGN exports (6.33% avg CPU in 15-min full-load test)",
             ],
-            cover: "assets/media/tumor_thumbnail.jpg",
-            pdf: "MedizinischeBildverarbeitung_GruppeC.pdf",
-            videos: [
-              { src: "assets/media/tumor_demo1.mp4", poster: "assets/media/tumor_demo1_poster.jpg", label: "Segmentation Demo 1" },
-              { src: "assets/media/tumor_demo2.mp4", poster: "assets/media/tumor_demo2_poster.jpg", label: "Segmentation Demo 2" },
+            cover: "assets/media/chess_dashboard_live.jpg",
+            pdf: null,
+            videos: [],
+            images: [
+              {
+                src: "assets/media/chess_dashboard_live.jpg",
+                alt: "Live Dual-Board DGT E-Board #1 & #2 + Polar H10 Synchronized Move Monitor (Think Time vs. Hand-Transit Delay)",
+                wide: true,
+              },
+              {
+                src: "assets/media/chess_lab_setup.jpg",
+                alt: "4-Player CBBM / LSV Tournament & Laboratory Setup (2 DGT Boards & Clocks, 4 Polar H10 Straps, 4 Cameras & Live Workstation)",
+              },
+              {
+                src: "assets/media/chess_use_case_diagram.jpg",
+                alt: "System Architecture & Multimodal Hardware Use-Case Diagram",
+              },
             ],
-            images: [],
           },
           {
             id: "kis",
@@ -455,8 +480,31 @@
             ],
           },
           {
-            id: "job-agent",
+            id: "tumor",
             span: "bento-card--wide",
+            tag: "Medical Imaging • BraTS 2020",
+            title: "Brain Tumor Segmentation from MRI Scans",
+            shortDesc:
+              "Two-stage classical segmentation pipeline for edema (FLAIR) and tumor core (T1ce) using region growing, morphology, and Dice evaluation.",
+            longDesc:
+              "University of Lübeck Medical Image Processing group project (Group C). Standardizes MRI intensities via 1st–99th percentile clipping and Min-Max normalization, isolates hyperintense edema in FLAIR via seed extraction, region growing, and morphological operators, crops the ROI on T1ce, and fuses two tumor segmentation passes. Evaluated on BraTS 2020 cases with Dice coefficient (0.8–0.9 on tumor core).",
+            tech: "FLAIR / T1ce MRI • Region Growing • Morphology • BraTS 2020 • Dice Score",
+            highlights: [
+              "1st–99th percentile clipping and Min-Max normalization to [0, 255]",
+              "FLAIR edema isolation (seeds 253–255, region growing, opening/closing/fill-hole/erosion)",
+              "T1ce tumor core extraction with fusion; 0.8–0.9 tumor Dice score on BraTS 2020",
+            ],
+            cover: "assets/media/tumor_thumbnail.jpg",
+            pdf: "MedizinischeBildverarbeitung_GruppeC.pdf",
+            videos: [
+              { src: "assets/media/tumor_demo1.mp4", poster: "assets/media/tumor_demo1_poster.jpg", label: "Segmentation Demo 1" },
+              { src: "assets/media/tumor_demo2.mp4", poster: "assets/media/tumor_demo2_poster.jpg", label: "Segmentation Demo 2" },
+            ],
+            images: [],
+          },
+          {
+            id: "job-agent",
+            span: "bento-card--half",
             tag: "AI Automation • External Repo",
             title: "Automated Job Application & CV Pipeline",
             shortDesc:
@@ -473,26 +521,6 @@
             pdf: null,
             videos: [],
             images: [{ src: "assets/media/job_pipeline_cover.jpg", alt: "Automated Job Application & CV Pipeline Workflow" }],
-          },
-          {
-            id: "polar-chess",
-            span: "bento-card--half",
-            tag: "Biosignals • External Repo",
-            title: "Polar H10 & DGT LiveChess Monitor",
-            shortDesc:
-              "Synchronized recording of Polar H10 ECG/heart-rate streams and Plux biosignals alongside electronic chess moves.",
-            longDesc:
-              "Multimodal Python research project (source code lives outside this website repository) capturing Polar H10 BLE PMD physiological streams, Plux sensors, and DGT LiveChess board moves with latency calibration and timing analysis.",
-            tech: "Python • Polar H10 BLE PMD • Plux • DGT LiveChess",
-            highlights: [
-              "Real-time physiological stream decoding (Polar H10 & Plux)",
-              "Synchronized DGT LiveChess move tracking with latency calibration",
-              "Note: Source code and screenshots live in a separate project",
-            ],
-            cover: "assets/media/polar_chess_cover.jpg",
-            pdf: null,
-            videos: [],
-            images: [{ src: "assets/media/polar_chess_cover.jpg", alt: "Polar H10 & DGT LiveChess Biometric Monitor" }],
           },
           {
             id: "shaghil-mokhak",
@@ -732,9 +760,10 @@
     const imagesHtml = (proj.images || [])
       .map(
         (img) => `
-        <div class="modal-media-item">
+        <figure class="modal-media-item${img.wide ? " modal-media-item--wide" : ""}">
           <img src="${img.src}" alt="${escapeHtml(img.alt)}" loading="lazy">
-        </div>
+          ${img.alt ? `<figcaption class="modal-media-caption">${escapeHtml(img.alt)}</figcaption>` : ""}
+        </figure>
       `
       )
       .join("");

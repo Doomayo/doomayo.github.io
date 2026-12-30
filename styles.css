@@ -1302,16 +1302,33 @@ button {
 }
 
 .modal-media-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--color-light-grey);
   background: var(--color-charcoal);
 }
 
+.modal-media-item--wide {
+  grid-column: 1 / -1;
+}
+
 .modal-media-item img,
 .modal-media-item video {
   width: 100%;
   height: auto;
+}
+
+.modal-media-caption {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--surface-light-card);
+  border-top: 1px solid var(--color-light-grey);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-slate);
 }
 
 .modal-pdf-link {
