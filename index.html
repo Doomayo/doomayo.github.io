@@ -1,1750 +1,229 @@
 <!DOCTYPE html>
-<html lang="de" class="scroll-smooth dark">
+<html lang="de">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Waheed Abdulbaki Shurbaji — B.Sc. Medical Informatics, Machine Learning, Medical Imaging & AI Automation.">
-    <title>Waheed Abdulbaki Shurbaji — Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waheed Abdulbaki Shurbaji — Medical Informatics &amp; AI Engineering</title>
+  <meta name="description" content="Portfolio of Waheed Abdulbaki Shurbaji — B.Sc. Medical Informatics student at University of Lübeck, Research Assistant at UKSH Lübeck, specializing in medical imaging, AI pipelines, and Health-IT.">
+  <link rel="canonical" href="https://abdulbakishurbaji.com/">
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        primary: '#162d50',
-                        navy: '#0d1b33',
-                        brown: '#7c4a21',
-                        gold: '#eab308',
-                        dark: '#091224',
-                    },
-                    animation: {
-                        'blob': 'blob 10s infinite ease-in-out',
-                        'float': 'float 6s ease-in-out infinite',
-                        'spin-slow': 'spin 9s linear infinite',
-                        'shimmer': 'shimmer 3s linear infinite',
-                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        blob: {
-                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(40px, -55px) scale(1.12)' },
-                            '66%': { transform: 'translate(-28px, 30px) scale(0.92)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '0% 50%' },
-                            '50%': { backgroundPosition: '100% 50%' },
-                            '100%': { backgroundPosition: '0% 50%' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
-                            '50%': { opacity: '0.9', transform: 'scale(1.04)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdulbakishurbaji.com/">
+  <meta property="og:title" content="Waheed Abdulbaki Shurbaji — Medical Informatics &amp; AI Engineering">
+  <meta property="og:description" content="Medical Informatics student in Lübeck working on predictive healthcare AI, medical imaging, and software engineering.">
+  <meta property="og:image" content="https://abdulbakishurbaji.com/assets/media/portrait.jpg">
 
-    <style>
-        :root {
-            --bg-light: #faf7f2;
-            --bg-dark: #091224;
-            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        body {
-            transition: background-color 0.4s ease, color 0.4s ease;
-        }
-
-        /* Scroll Progress Bar */
-        #scrollProgress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            z-index: 120;
-            background: linear-gradient(90deg, #1d3b66, #8c5a32, #eab308);
-            background-size: 200% 100%;
-            animation: shimmer 5s linear infinite;
-            box-shadow: 0 0 10px rgba(234, 179, 8, 0.45);
-            transition: width 0.08s linear;
-        }
-
-        /* Glass Surfaces */
-        .glass {
-            background: rgba(255, 253, 249, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(124, 74, 33, 0.14);
-        }
-
-        .dark .glass {
-            background: rgba(16, 26, 48, 0.76);
-            border: 1px solid rgba(217, 160, 65, 0.16);
-        }
-
-        .glass-nav {
-            background: rgba(250, 247, 242, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(124, 74, 33, 0.14);
-        }
-
-        .dark .glass-nav {
-            background: rgba(9, 18, 36, 0.86);
-            border-bottom: 1px solid rgba(217, 160, 65, 0.14);
-        }
-
-        /* Refined Navy, Brown & Gold Text Gradient */
-        .text-gradient {
-            background: linear-gradient(110deg, #0d1b33, #7c4a21, #ca8a04, #162d50);
-            background-size: 220% 220%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmer 8s ease infinite;
-        }
-
-        .dark .text-gradient {
-            background: linear-gradient(110deg, #fef3c7, #facc15, #d99b52, #fde047);
-            background-size: 220% 220%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmer 8s ease infinite;
-        }
-
-        /* Refined Navy-Brown-Gold Conic Avatar Ring */
-        .avatar-ring {
-            background: conic-gradient(from 0deg, #1d3b66, #eab308, #8c5a32, #facc15, #1d3b66);
-        }
-
-        /* Spotlight Interactive Card */
-        .spotlight-card {
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease, box-shadow 0.35s ease;
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-
-        .spotlight-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            background: radial-gradient(
-                420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(202, 138, 4, 0.10),
-                rgba(124, 74, 33, 0.05) 40%,
-                transparent 65%
-            );
-            z-index: 1;
-        }
-
-        .dark .spotlight-card::before {
-            background: radial-gradient(
-                420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(234, 179, 8, 0.13),
-                rgba(140, 90, 50, 0.08) 40%,
-                transparent 65%
-            );
-        }
-
-        .spotlight-card:hover::before {
-            opacity: 1;
-        }
-
-        .spotlight-card:hover {
-            box-shadow: 0 20px 42px -16px rgba(13, 27, 51, 0.15);
-        }
-
-        .dark .spotlight-card:hover {
-            box-shadow: 0 22px 48px -16px rgba(234, 179, 8, 0.18), 0 0 0 1px rgba(234, 179, 8, 0.28);
-        }
-
-        /* Scroll Reveal Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px) scale(0.98);
-            transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
-        }
-
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        .reveal-delay-1 { transition-delay: 80ms; }
-        .reveal-delay-2 { transition-delay: 160ms; }
-        .reveal-delay-3 { transition-delay: 240ms; }
-        .reveal-delay-4 { transition-delay: 320ms; }
-
-        /* Hero Stagger Entrance */
-        .hero-enter {
-            animation: heroSlideUp 0.85s var(--ease-out-expo) both;
-        }
-
-        @keyframes heroSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(26px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Modal Spring Animation */
-        .modal-enter {
-            animation: modalIn 0.36s var(--ease-out-expo) forwards;
-        }
-
-        @keyframes modalIn {
-            from {
-                opacity: 0;
-                transform: scale(0.93) translateY(14px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        /* Filter Pill Active Glow */
-        .filter-pill-active {
-            background: linear-gradient(135deg, #162d50, #7c4a21);
-            color: #fef3c7 !important;
-            border-color: rgba(234, 179, 8, 0.4) !important;
-            box-shadow: 0 8px 22px -6px rgba(124, 74, 33, 0.45);
-        }
-
-        /* Button Gradient Shine */
-        .btn-vibrant {
-            background: linear-gradient(120deg, #162d50, #7c4a21, #ca8a04);
-            background-size: 200% 200%;
-            transition: background-position 0.5s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.3s ease;
-        }
-
-        .btn-vibrant:hover {
-            background-position: 100% 50%;
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px -8px rgba(202, 138, 4, 0.42);
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #1d3b66, #8c5a32, #eab308);
-            border-radius: 999px;
-        }
-        .dark ::-webkit-scrollbar-track { background: #091224; }
-
-        /* Animation Delay Helpers */
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
-
-        /* Reduced Motion Accessibility */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            .reveal {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-        }
-    </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="relative overflow-x-hidden bg-[#faf7f2] text-[#1c1917] dark:bg-[#091224] dark:text-[#f5f3ef] selection:bg-yellow-500/30 selection:text-[#0d1b33] dark:selection:text-white">
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
 
-    <!-- Scroll Progress Indicator -->
-    <div id="scrollProgress"></div>
+  <!-- 1. Slim Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Waheed Abdulbaki Shurbaji Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Waheed Shurbaji</span>
+      </a>
 
-    <!-- Subtle Atmospheric Mesh Orbs (Dark Mode) -->
-    <div class="fixed inset-0 z-[-2] overflow-hidden pointer-events-none opacity-0 dark:opacity-100 transition-opacity duration-700">
-        <div class="absolute -top-24 left-[12%] w-[34rem] h-[34rem] bg-[#1e3a6d]/35 rounded-full mix-blend-screen filter blur-[125px] animate-blob"></div>
-        <div class="absolute top-1/4 right-[8%] w-[30rem] h-[30rem] bg-[#8c5a32]/22 rounded-full mix-blend-screen filter blur-[130px] animate-blob animation-delay-2000"></div>
-        <div class="absolute -bottom-24 left-[32%] w-[34rem] h-[34rem] bg-[#eab308]/12 rounded-full mix-blend-screen filter blur-[130px] animate-blob animation-delay-4000"></div>
-    </div>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about" data-i18n="nav.about">Über mich</a></li>
+          <li><a href="#featured" data-i18n="nav.featured">Fokus</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Erfahrung</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projekte</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+        </ul>
+      </nav>
 
-    <!-- Subtle Atmospheric Mesh Orbs (Light Mode) -->
-    <div class="fixed inset-0 z-[-2] overflow-hidden pointer-events-none dark:opacity-0 transition-opacity duration-700">
-        <div class="absolute -top-20 right-[10%] w-[36rem] h-[36rem] bg-amber-200/45 rounded-full filter blur-[110px] animate-blob"></div>
-        <div class="absolute top-1/3 -left-16 w-[32rem] h-[32rem] bg-[#1d3b66]/12 rounded-full filter blur-[110px] animate-blob animation-delay-2000"></div>
-        <div class="absolute bottom-0 right-[28%] w-[30rem] h-[30rem] bg-[#a1622d]/15 rounded-full filter blur-[110px] animate-blob animation-delay-4000"></div>
-    </div>
-
-    <!-- Interactive Constellation Canvas -->
-    <canvas id="constellation-canvas" class="fixed inset-0 z-[-1] pointer-events-none opacity-80 dark:opacity-75 transition-opacity duration-700"></canvas>
-
-    <!-- Main App Root -->
-    <div id="app"></div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-[200] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900/95 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-white/10 font-medium text-sm">
-            <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
-            <span id="toastMessage">Copied!</span>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="true">DE</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-    </div>
 
-    <!-- Contact Modal -->
-    <div id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalContactTitle" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-[#091224]/60 dark:bg-black/80 backdrop-blur-md p-4 transition-colors">
-        <div class="bg-[#fffdf9] dark:bg-[#101a30] border border-[#7c4a21]/20 dark:border-yellow-500/20 rounded-3xl shadow-2xl max-w-md w-full p-8 modal-enter relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#162d50] via-[#8c5a32] to-[#eab308]"></div>
-            <button onclick="toggleGlobalModal('contactModal')" aria-label="Close"
-                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 dark:bg-white/5 text-stone-500 hover:text-stone-900 dark:hover:text-white hover:bg-stone-200 dark:hover:bg-white/15 transition flex items-center justify-center">
-                <i class="fa-solid fa-times"></i>
-            </button>
-            <div class="text-center mb-6">
-                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-[#162d50]/15 to-yellow-500/20 border border-yellow-600/25 flex items-center justify-center text-2xl text-[#7c4a21] dark:text-yellow-400">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </div>
-                <h3 id="modalContactTitle" class="text-2xl font-bold text-[#0d1b33] dark:text-white"></h3>
-                <p id="modalContactSub" class="text-sm text-stone-500 dark:text-stone-400 mt-1"></p>
-            </div>
-            <div class="space-y-4">
-                <!-- Email -->
-                <div class="flex items-center justify-between gap-3 p-4 bg-[#faf7f2] dark:bg-[#162542]/70 rounded-2xl border border-[#7c4a21]/15 dark:border-yellow-500/15 hover:border-yellow-500/60 transition duration-300">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-11 h-11 shrink-0 bg-[#162d50]/10 dark:bg-yellow-500/15 text-[#162d50] dark:text-yellow-400 rounded-xl flex items-center justify-center">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div id="modalEmailLabel" class="text-[11px] text-stone-500 dark:text-stone-400 uppercase tracking-wider font-semibold"></div>
-                            <a href="mailto:waheedshurbaji@icloud.com" onclick="return confirmEmail(event)"
-                                class="text-[#0d1b33] dark:text-white font-semibold hover:text-[#7c4a21] dark:hover:text-yellow-400 transition truncate block text-sm sm:text-base"
-                                dir="ltr">waheedshurbaji@icloud.com</a>
-                        </div>
-                    </div>
-                    <button onclick="copyEmail()" title="Copy Email"
-                        class="shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-[#091224]/70 border border-stone-200 dark:border-yellow-500/20 text-stone-600 dark:text-stone-300 hover:text-[#7c4a21] dark:hover:text-yellow-400 hover:border-yellow-500 transition flex items-center justify-center">
-                        <i class="fa-regular fa-copy text-sm"></i>
-                    </button>
-                </div>
-                <!-- Website -->
-                <div class="flex items-center gap-3.5 p-4 bg-[#faf7f2] dark:bg-[#162542]/70 rounded-2xl border border-[#7c4a21]/15 dark:border-yellow-500/15 hover:border-[#8c5a32]/60 transition duration-300">
-                    <div class="w-11 h-11 shrink-0 bg-[#7c4a21]/12 dark:bg-[#8c5a32]/25 text-[#7c4a21] dark:text-amber-300 rounded-xl flex items-center justify-center">
-                        <i class="fa-solid fa-globe"></i>
-                    </div>
-                    <div>
-                        <div id="modalWebsiteLabel" class="text-[11px] text-stone-500 dark:text-stone-400 uppercase tracking-wider font-semibold"></div>
-                        <a href="https://abdulbakishurbaji.com" target="_blank" rel="noopener noreferrer"
-                            class="text-[#0d1b33] dark:text-white font-semibold hover:text-[#7c4a21] dark:hover:text-yellow-400 transition text-sm sm:text-base">abdulbakishurbaji.com</a>
-                    </div>
-                </div>
-                <!-- Location -->
-                <div class="flex items-center gap-3.5 p-4 bg-[#faf7f2] dark:bg-[#162542]/70 rounded-2xl border border-[#7c4a21]/15 dark:border-yellow-500/15 hover:border-[#162d50]/50 transition duration-300">
-                    <div class="w-11 h-11 shrink-0 bg-yellow-500/15 text-amber-700 dark:text-yellow-400 rounded-xl flex items-center justify-center">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-                    <div>
-                        <div id="modalAddressLabel" class="text-[11px] text-stone-500 dark:text-stone-400 uppercase tracking-wider font-semibold"></div>
-                        <div class="text-[#0d1b33] dark:text-white font-semibold text-sm sm:text-base">Lübeck, Schleswig-Holstein, Germany</div>
-                    </div>
-                </div>
-            </div>
-            <button id="modalCloseBtn" onclick="toggleGlobalModal('contactModal')"
-                class="w-full mt-7 btn-vibrant text-white py-3.5 rounded-2xl font-semibold shadow-lg"></button>
-        </div>
-    </div>
-
-    <!-- Project Detail Modal -->
-    <div id="projectModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-[#091224]/70 dark:bg-black/85 backdrop-blur-lg p-4 transition-colors">
-        <div class="bg-[#fffdf9] dark:bg-[#101a30] border border-[#7c4a21]/20 dark:border-yellow-500/20 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto modal-enter relative flex flex-col">
-            <button onclick="toggleGlobalModal('projectModal')" aria-label="Close"
-                class="sticky top-4 ml-auto mr-4 -mb-12 z-50 bg-white/80 dark:bg-black/60 hover:bg-white dark:hover:bg-black text-slate-800 dark:text-white w-10 h-10 rounded-full flex items-center justify-center transition backdrop-blur-md border border-slate-200 dark:border-white/20 shadow-lg">
-                <i class="fa-solid fa-times"></i>
-            </button>
-            <div id="projectModalContent" class="p-0"></div>
-        </div>
-    </div>
-
-    <!-- Lightbox Modal -->
-    <div id="lightboxModal" role="dialog" aria-modal="true"
-        class="hidden fixed inset-0 z-[150] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 transition-opacity duration-300"
-        onclick="if(event.target === this) closeLightbox()">
-        <button onclick="closeLightbox()" aria-label="Close Lightbox"
-            class="absolute top-6 right-6 z-[160] w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white transition flex items-center justify-center">
-            <i class="fa-solid fa-times text-xl"></i>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
         </button>
-        <img id="lightboxImage" src="" alt="Expanded preview"
-            class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl scale-95 opacity-0 transition-all duration-300">
+      </div>
     </div>
-
-    <script>
-        // ==========================================
-        // VIBRANT CUSTOM SVG COVERS FOR PROJECTS
-        // ==========================================
-        function makeSvgDataUri(svg) {
-            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
-        }
-
-        const customCovers = {
-            jobAgent: makeSvgDataUri(`
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-                    <defs>
-                        <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#091224"/>
-                            <stop offset="55%" stop-color="#132342"/>
-                            <stop offset="100%" stop-color="#2a1b10"/>
-                        </linearGradient>
-                        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#eab308"/>
-                            <stop offset="50%" stop-color="#b47338"/>
-                            <stop offset="100%" stop-color="#facc15"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1200" height="675" fill="url(#bg1)"/>
-                    <circle cx="240" cy="180" r="220" fill="#1d3b66" opacity="0.28"/>
-                    <circle cx="960" cy="500" r="240" fill="#8c5a32" opacity="0.22"/>
-                    <g stroke="url(#g1)" stroke-width="2.5" fill="none" opacity="0.88">
-                        <path d="M230 340 C330 340, 350 220, 450 220"/>
-                        <path d="M230 340 C330 340, 350 460, 450 460"/>
-                        <path d="M610 220 C700 220, 720 340, 810 340"/>
-                        <path d="M610 460 C700 460, 720 340, 810 340"/>
-                        <path d="M970 340 L1050 340"/>
-                    </g>
-                    <g font-family="Outfit, sans-serif" font-weight="700" text-anchor="middle">
-                        <rect x="80" y="285" width="150" height="110" rx="20" fill="#0d1b33" stroke="#eab308" stroke-width="2"/>
-                        <text x="155" y="335" fill="#fde047" font-size="22">Crawl4AI</text>
-                        <text x="155" y="365" fill="#cbd5e1" font-size="14" font-weight="400">Job Discovery</text>
-
-                        <rect x="450" y="165" width="160" height="110" rx="20" fill="#0d1b33" stroke="#b47338" stroke-width="2"/>
-                        <text x="530" y="215" fill="#f3c68f" font-size="22">Gemini AI</text>
-                        <text x="530" y="245" fill="#cbd5e1" font-size="14" font-weight="400">CV &amp; Match Score</text>
-
-                        <rect x="450" y="405" width="160" height="110" rx="20" fill="#1e150e" stroke="#8c5a32" stroke-width="2"/>
-                        <text x="530" y="455" fill="#fef3c7" font-size="22">Human Loop</text>
-                        <text x="530" y="485" fill="#d6d3d1" font-size="14" font-weight="400">Telegram / iMsg</text>
-
-                        <rect x="810" y="285" width="160" height="110" rx="20" fill="#0d1b33" stroke="#facc15" stroke-width="2"/>
-                        <text x="890" y="335" fill="#facc15" font-size="22">Auto-Dispatch</text>
-                        <text x="890" y="365" fill="#cbd5e1" font-size="14" font-weight="400">SMTP + Calendar</text>
-                    </g>
-                    <text x="600" y="92" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="34" fill="#fef9c3" letter-spacing="0.5">n8n AI Job Application Pipeline</text>
-                    <text x="600" y="610" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#a8a29e">DOCKER • SEARXNG • CRAWL4AI • GEMINI • ICLOUD SMTP • GOOGLE CALENDAR</text>
-                </svg>
-            `),
-            polarH10: makeSvgDataUri(`
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-                    <defs>
-                        <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#091224"/>
-                            <stop offset="55%" stop-color="#14233f"/>
-                            <stop offset="100%" stop-color="#291a0e"/>
-                        </linearGradient>
-                        <linearGradient id="ecg" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#eab308"/>
-                            <stop offset="50%" stop-color="#facc15"/>
-                            <stop offset="100%" stop-color="#b47338"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1200" height="675" fill="url(#bg2)"/>
-                    <g opacity="0.14" fill="#eab308">
-                        <rect x="820" y="130" width="60" height="60"/><rect x="940" y="130" width="60" height="60"/>
-                        <rect x="880" y="190" width="60" height="60"/><rect x="1000" y="190" width="60" height="60"/>
-                        <rect x="820" y="250" width="60" height="60"/><rect x="940" y="250" width="60" height="60"/>
-                        <rect x="880" y="310" width="60" height="60"/><rect x="1000" y="310" width="60" height="60"/>
-                    </g>
-                    <path d="M60 360 L210 360 L240 330 L270 360 L320 360 L350 400 L385 180 L420 450 L455 310 L490 360 L640 360 L670 330 L700 360 L750 360 L780 405 L815 170 L850 455 L885 305 L920 360 L1140 360"
-                          fill="none" stroke="url(#ecg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="385" cy="180" r="8" fill="#facc15"/>
-                    <circle cx="815" cy="170" r="8" fill="#d99b52"/>
-                    <text x="90" y="120" font-family="Outfit, sans-serif" font-weight="700" font-size="38" fill="#fef9c3">Polar H10 &amp; DGT LiveChess</text>
-                    <text x="90" y="160" font-family="Outfit, sans-serif" font-size="22" fill="#cbd5e1">Multimodal ECG, Biosignal &amp; Move Latency Sync</text>
-                    <rect x="90" y="520" width="220" height="70" rx="16" fill="#0d1b33" stroke="#eab308" stroke-width="2"/>
-                    <text x="200" y="553" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#fde047" font-weight="700">130 Hz ECG</text>
-                    <text x="200" y="576" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" fill="#cbd5e1">BLE PMD Stream</text>
-                    <rect x="340" y="520" width="240" height="70" rx="16" fill="#1e150e" stroke="#b47338" stroke-width="2"/>
-                    <text x="460" y="553" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#f3c68f" font-weight="700">DGT USB / WS</text>
-                    <text x="460" y="576" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" fill="#d6d3d1">Timestamp Calibration</text>
-                </svg>
-            `),
-            shaghilMokhak: makeSvgDataUri(`
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-                    <defs>
-                        <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#091224"/>
-                            <stop offset="50%" stop-color="#162848"/>
-                            <stop offset="100%" stop-color="#362010"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1200" height="675" fill="url(#bg3)"/>
-                    <circle cx="220" cy="520" r="220" fill="#8c5a32" opacity="0.22"/>
-                    <circle cx="980" cy="160" r="240" fill="#eab308" opacity="0.14"/>
-                    <g transform="translate(150, 145)">
-                        <rect width="260" height="360" rx="24" fill="#2c1c10" opacity="0.7" stroke="#8c5a32" stroke-width="2" transform="rotate(-6 130 180)"/>
-                        <rect x="50" y="30" width="260" height="360" rx="24" fill="#0d1b33" stroke="#eab308" stroke-width="2.5" transform="rotate(3 180 210)"/>
-                        <text x="180" y="190" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="54" fill="#facc15">؟</text>
-                        <text x="180" y="255" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="24" fill="#fef9c3">شغل مخك</text>
-                        <text x="180" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#d99b52">TRIVIA + CHARADES</text>
-                    </g>
-                    <text x="580" y="265" font-family="Outfit, sans-serif" font-weight="700" font-size="46" fill="#fef9c3">Shaghil Mokhak</text>
-                    <text x="580" y="320" font-family="Outfit, sans-serif" font-size="24" fill="#cbd5e1">Multiplayer Team Trivia &amp; AI Charades</text>
-                    <rect x="580" y="365" width="145" height="44" rx="22" fill="#1d3b66" opacity="0.45" stroke="#eab308"/>
-                    <text x="652" y="393" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#fde047">Flask + SQL</text>
-                    <rect x="745" y="365" width="175" height="44" rx="22" fill="#7c4a21" opacity="0.4" stroke="#d99b52"/>
-                    <text x="832" y="393" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#fef3c7">MLX FLUX AI</text>
-                    <rect x="940" y="365" width="160" height="44" rx="22" fill="#162848" opacity="0.6" stroke="#8c5a32"/>
-                    <text x="1020" y="393" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#e7e5e4">Admin CMS</text>
-                </svg>
-            `),
-            hl7Kis: makeSvgDataUri(`
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-                    <defs>
-                        <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#091224"/>
-                            <stop offset="50%" stop-color="#14233f"/>
-                            <stop offset="100%" stop-color="#2b1b0e"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1200" height="675" fill="url(#bg4)"/>
-                    <circle cx="960" cy="180" r="240" fill="#eab308" opacity="0.12"/>
-                    <circle cx="240" cy="520" r="220" fill="#8c5a32" opacity="0.2"/>
-                    <g stroke="#eab308" stroke-width="2.5" fill="none" stroke-dasharray="10 8">
-                        <line x1="330" y1="340" x2="500" y2="340"/>
-                        <line x1="700" y1="340" x2="870" y2="340"/>
-                    </g>
-                    <rect x="130" y="275" width="200" height="130" rx="20" fill="#0d1b33" stroke="#eab308" stroke-width="2"/>
-                    <text x="230" y="335" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="28" fill="#fde047">KIS / HIS</text>
-                    <text x="230" y="368" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#cbd5e1">ADT^A01</text>
-
-                    <rect x="500" y="260" width="200" height="160" rx="24" fill="#1e150e" stroke="#d99b52" stroke-width="2.5"/>
-                    <text x="600" y="330" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="26" fill="#fef3c7">Mirth Connect</text>
-                    <text x="600" y="365" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#d6d3d1">HL7 v2 Router</text>
-
-                    <rect x="870" y="275" width="200" height="130" rx="20" fill="#0d1b33" stroke="#b47338" stroke-width="2"/>
-                    <text x="970" y="335" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="28" fill="#f3c68f">Lab / LIS</text>
-                    <text x="970" y="368" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#cbd5e1">ORU^R01</text>
-
-                    <text x="600" y="110" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="36" fill="#fef9c3">E-Health Interoperability &amp; HL7 v2</text>
-                    <text x="600" y="565" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#a8a29e">MSH|^~\&amp;|KIS|UKSH|LIS|LAB||ADT^A01|MSG0001|P|2.5</text>
-                </svg>
-            `)
-        };
-
-        // ==========================================
-        // I18N DATA (Bilingual DE / EN)
-        // ==========================================
-        const translations = {
-            de: {
-                langName: "Deutsch",
-                nav: {
-                    about: "Über mich",
-                    skills: "Skills",
-                    experience: "Erfahrung",
-                    projects: "Projekte"
-                },
-                header: {
-                    title: "B. Sc. Medizinische Informatik",
-                    uni: "Universität zu Lübeck",
-                    badge: "Medical Imaging • ML & AI Automation • Health-IT",
-                    contact: "Kontakt",
-                    code: "DE",
-                    flag: "🇩🇪"
-                },
-                hero: {
-                    portfolioBtn: "Projekte entdecken",
-                    contactBtn: "Kontakt aufnehmen",
-                    highlights: [
-                        { value: "B.Sc.", label: "Med. Informatik" },
-                        { value: "UKSH & BAADER", label: "Forschung & Industrie" },
-                        { value: "6+", label: "Schlüsselprojekte" }
-                    ]
-                },
-                about: {
-                    title: "Über mich",
-                    text: `Ich studiere <b class="text-[#162d50] dark:text-yellow-400">Medizinische Informatik (B.Sc.)</b> an der Universität zu Lübeck mit praktischer Forschungs- und Industrieerfahrung an der Schnittstelle von moderner Softwareentwicklung, KI und Medizin.
-                    Meine Schwerpunkte liegen in <b class="text-[#7c4a21] dark:text-amber-300">Medical Imaging (DICOM, CT/MRT)</b>, <b class="text-[#162d50] dark:text-yellow-400">Machine Learning &amp; Deep Learning (PyTorch)</b>, <b class="text-[#7c4a21] dark:text-amber-300">KI-Automatisierung (n8n, LLM-Agenten)</b> sowie <b class="text-[#162d50] dark:text-yellow-400">Health-IT Interoperabilität (HL7 v2, Mirth Connect)</b>.
-                    <br><br>
-                    Ob klinische Risikomodelle am UKSH, industrielle Bildverarbeitungs-Pipelines bei BAADER oder autonome Workflows – ich lege größten Wert auf saubere Architektur, Testautomatisierung, Datenqualität und klare Dokumentation.`
-                },
-                education: {
-                    title: "Ausbildung",
-                    items: [
-                        {
-                            degree: "B. Sc. Medizinische Informatik",
-                            institution: "Universität zu Lübeck",
-                            period: "2021 – heute",
-                            focus: "Medical Imaging, Deep Learning, Health-IT (HL7/KIS) & Software Engineering"
-                        },
-                        {
-                            degree: "Physikalische Technik",
-                            institution: "Fachhochschule Münster",
-                            period: "2018 – 2019",
-                            focus: "Grundlagen der Physik, Messtechnik & Ingenieurmathematik"
-                        }
-                    ]
-                },
-                skills: {
-                    title: "Skills & Tech Stack",
-                    subtitle: "Technologien, Frameworks und Standards aus Forschung, Industrie und eigenen Projekten",
-                    categories: {
-                        prog: "Programmierung",
-                        imaging: "ML & Medical Imaging",
-                        automation: "KI & Automatisierung",
-                        health: "Health-IT & Daten",
-                        tools: "Engineering & Tools",
-                        languages: "Sprachen"
-                    }
-                },
-                experience: {
-                    title: "Berufserfahrung",
-                    jobs: [
-                        {
-                            role: "Wissenschaftlicher Mitarbeiter",
-                            company: "UKSH – Universitätsklinikum Schleswig-Holstein",
-                            period: "05/2026 – 09/2026",
-                            tag: "Forschung • ML",
-                            details: [
-                                "Konzeption und Erforschung von Machine-Learning-Methoden zur Früherkennung suizidaler Verhaltensmuster anhand klinischer Daten.",
-                                "Machbarkeitsanalyse relevanter Datenmodalitäten sowie prototypische Implementierung robuster prädiktiver Risikomodelle."
-                            ]
-                        },
-                        {
-                            role: "Empfangsmitarbeiter (Rezeption & Event-Management)",
-                            company: "Hotel Kaiserhof Lübeck",
-                            period: "05/2025 – 07/2026",
-                            tag: "Organisation",
-                            details: [
-                                "Gästebetreuung und professionelle Repräsentation des Hauses.",
-                                "Koordination und organisatorische Planung großer Veranstaltungen und Firmen-Events.",
-                                "Abteilungsübergreifende Schnittstelle sowie lösungsorientiertes Beschwerdemanagement."
-                            ]
-                        },
-                        {
-                            role: "Werkstudent – Vision Systems / Medical Imaging & Automatisierung",
-                            company: "BAADER (Nordischer Maschinenbau Rud. Baader GmbH + Co. KG, Lübeck)",
-                            period: "05/2023 – 04/2025",
-                            tag: "Industrie • Deep Learning",
-                            details: [
-                                "Verarbeitung umfangreicher Bilddatensätze sowie Validierung von Annotationen für neue Deep-Learning-Algorithmen.",
-                                "Entwicklung und Optimierung von Automatisierungs-Pipelines mit Python und Shell-Skripten zur Effizienzsteigerung.",
-                                "Mitarbeit an F&E-Projekten im Bereich der industriellen Bildverarbeitung."
-                            ]
-                        },
-                        {
-                            role: "PC-Bau & Hardware-Projekte (Hobby)",
-                            company: "Privat / Nebenprojekte",
-                            period: "2012 – heute",
-                            tag: "Hobby • Hardware",
-                            details: [
-                                "Zusammenbau, Wartung und Troubleshooting von Desktop-PCs (macOS & Windows).",
-                                "Kleinere Hardware- und Kühlungsprojekte sowie allgemeine Systemoptimierung."
-                            ]
-                        }
-                    ]
-                },
-                projects: {
-                    title: "Ausgewählte Projekte",
-                    subtitle: "Klicke auf eine Karte für Details, Architektur-Einblicke, Demos & Dokumentation",
-                    filters: {
-                        all: "Alle",
-                        ai: "KI & Automatisierung",
-                        medical: "Medizin & Health-IT",
-                        software: "Software & Games"
-                    },
-                    modal: {
-                        about: "Über das Projekt",
-                        highlights: "Technische Highlights",
-                        gallery: "Dokumentation & Medien",
-                        openDetails: "Details ansehen"
-                    },
-                    list: [
-                        {
-                            id: 1,
-                            category: "medical",
-                            badge: "Deep Learning",
-                            title: "Tumor-Segmentierung mit Deep Learning",
-                            tech: "Python, PyTorch, DICOM, Jupyter",
-                            shortDesc: "End-to-End-Pipeline zur automatischen Erkennung und Segmentierung von Hirntumoren in CT- und MRT-Daten.",
-                            longDesc: "Entwicklung und Training eines U-Net Modells zur semantischen Segmentierung von Gliomen in multimodalen MRT-Scans (BraTS Datensatz). Die Pipeline umfasst Preprocessing (Bias Field Correction, Normalisierung), Data Augmentation und quantitative Evaluierung mittels Dice Score.",
-                            highlights: [
-                                "Multimodale MRT/CT-Vorverarbeitung & DICOM-Integration",
-                                "U-Net Architektur in PyTorch mit Data Augmentation",
-                                "Evaluierung mittels Dice-Score und Live-Segmentierungsdemos"
-                            ]
-                        },
-                        {
-                            id: 4,
-                            category: "ai",
-                            badge: "AI Agent • Neu",
-                            title: "Autonomer KI-Bewerbungs- & CV-Agent",
-                            tech: "n8n, Gemini AI, Crawl4AI, Docker, Telegram, Google APIs",
-                            shortDesc: "Selbst gehostete Multi-Agent-Pipeline für Job-Discovery, KI-CV-Anpassung, Human-in-the-Loop-Freigabe und Interview-Terminierung.",
-                            longDesc: "End-to-End-Automatisierungssystem auf einem lokalen Docker-Stack (n8n, Crawl4AI, SearXNG). Der Agent durchsucht Jobportale und öffentliche APIs, bewertet Stellen anhand eines strukturierten Master-Profils, erstellt maßgeschneiderte Anschreiben und CVs mit Gemini, holt über Telegram/iMessage eine Freigabe ein, versendet PDF-Bewerbungen per iCloud SMTP und überwacht Recruiter-Antworten inklusive konfliktfreier Google-Calendar- und Uni-Moodle-Terminprüfung.",
-                            highlights: [
-                                "Hybride Job-Suche via öffentliche APIs & Crawl4AI Web-Scraping",
-                                "Human-in-the-Loop Freigabe über Telegram & macOS iMessage Bridge",
-                                "Automatisierter PDF-Versand (iCloud SMTP), Google Sheets Tracking & Kalender-Sync"
-                            ]
-                        },
-                        {
-                            id: 5,
-                            category: "medical",
-                            badge: "Biosignale • Neu",
-                            title: "Polar H10 & DGT LiveChess Biometrie-Monitor",
-                            tech: "Python, BLE PMD, Plux, DGT LiveChess, Signalverarbeitung",
-                            shortDesc: "Echtzeit-Synchronisation von Polar H10 EKG-/Herzfrequenzdaten und Plux-Biosignalen mit elektronischen Schachzügen.",
-                            longDesc: "Multimodale Desktop- und Forschungsanwendung zur gleichzeitigen Erfassung physiologischer Daten (Polar H10 EKG via BLE PMD Delta-Frame-Dekodierung sowie Plux-Sensoren) und DGT-LiveChess-Brettzügen. Beinhaltet Latenz-Kalibrierung, Timing-Analyse-Skripte, Unit-Tests und automatisierte Aufzeichnungs-Pipelines.",
-                            highlights: [
-                                "Echtzeit-Dekodierung von Polar H10 BLE PMD EKG- & RR-Datenströmen",
-                                "Synchronisation mit DGT LiveChess (USB/WebSocket) inkl. Latenz-Kalibrierung",
-                                "Modulare Python-Architektur mit Timing-Analyse und automatisierten Tests"
-                            ]
-                        },
-                        {
-                            id: 6,
-                            category: "software",
-                            badge: "Full-Stack • Neu",
-                            title: "Shaghil Mokhak (شغل مخك) – Trivia & Charades Web-App",
-                            tech: "Python, Flask, SQLAlchemy, JavaScript, MLX / FLUX AI",
-                            shortDesc: "Interaktive arabische Multiplayer-Quiz- & Scharade-Plattform mit Team-Logik, Admin-CMS und lokal generierter KI-Vektorkunst.",
-                            longDesc: "Full-Stack-Webanwendung für kompetitive Team-Quizrunden und bildbasierte Scharaden. Bietet Kategorie-Systeme, Steal- und Timer-Mechaniken, Seen-Question-Tracking, ein umfangreiches Admin-Dashboard mit Medienbibliothek und Datenbank-Backup sowie eigens auf Apple Silicon (MLX / FLUX.1-schnell) generierte Flat-Vector-Kartenillustrationen.",
-                            highlights: [
-                                "Flask + SQLAlchemy Backend mit vollständigem Admin-CMS & DB-Backup/Restore",
-                                "Interaktive Team-Spielmechaniken inkl. Timer, Steal-Runden & Medienfragen",
-                                "Lokale KI-Bildgenerierung (Apple Silicon MLX / FLUX.1-schnell) für Scharade-Karten"
-                            ]
-                        },
-                        {
-                            id: 2,
-                            category: "medical",
-                            badge: "Health-IT",
-                            title: "E-Health Schnittstellen & KIS-Integration",
-                            tech: "HL7 v2, Mirth Connect, SQL, EAV",
-                            shortDesc: "Spezifikation und Umsetzung von HL7v2-Kommunikationskanälen zwischen KIS und medizinischen Subsystemen.",
-                            longDesc: "Implementierung robuster HL7v2 Schnittstellen zur Übertragung von Patientendaten (ADT) und Laborbefunden (ORU). Konfiguration von Mirth Connect Kanälen mit JavaScript-Transformern und TCP/IP Listenern sowie relationale & EAV-Datenmodellierung unter Berücksichtigung von Datenschutz und medizinischer Dokumentation.",
-                            highlights: [
-                                "HL7 v2 Nachrichtenflüsse (ADT, ORU) über Mirth Connect & TCP/IP",
-                                "Relationale und EAV-Datenmodellierung mit CRUD-Workflows",
-                                "Strukturierte KIS-Dokumentation & Datenschutz-Grundlagen"
-                            ]
-                        },
-                        {
-                            id: 3,
-                            category: "software",
-                            badge: "Game Engine",
-                            title: "2D Physik-basierte Puzzle Game Engine",
-                            tech: "Java, JavaFX, Maven, Unit Testing",
-                            shortDesc: "Modulare Game Engine mit eigener Physik-Engine, Partikelsystem und Level-Editor im agilen Team.",
-                            longDesc: "Entwicklung einer komponentenbasierten 2D Game Engine von Grund auf. Features beinhalten eine eigene Physik- und Kollisionserkennung, Partikelsysteme, einen interaktiven Level-Editor, Sandbox-Modus sowie umfassende JavaDoc-Dokumentation und Unit-Tests im agilen Scrum-Team.",
-                            highlights: [
-                                "Eigene 2D-Physik- und Kollisions-Engine in Java & JavaFX",
-                                "Integrierter Level-Editor, Sandbox-Modus und Event-System",
-                                "Maven-Build, JavaDoc und automatisierte Unit-Tests"
-                            ]
-                        }
-                    ]
-                },
-                modal: {
-                    contactTitle: "Kontakt aufnehmen",
-                    contactSub: "Ich freue mich auf spannende Projekte, Forschung & Austausch",
-                    email: "E-Mail",
-                    website: "Website",
-                    address: "Standort",
-                    close: "Schließen",
-                    copied: "E-Mail-Adresse kopiert!"
-                }
-            },
-            en: {
-                langName: "English",
-                nav: {
-                    about: "About",
-                    skills: "Skills",
-                    experience: "Experience",
-                    projects: "Projects"
-                },
-                header: {
-                    title: "B. Sc. Medical Informatics",
-                    uni: "University of Lübeck",
-                    badge: "Medical Imaging • ML & AI Automation • Health-IT",
-                    contact: "Contact",
-                    code: "EN",
-                    flag: "🇺🇸"
-                },
-                hero: {
-                    portfolioBtn: "Explore Projects",
-                    contactBtn: "Get in Touch",
-                    highlights: [
-                        { value: "B.Sc.", label: "Med. Informatics" },
-                        { value: "UKSH & BAADER", label: "Research & Industry" },
-                        { value: "6+", label: "Featured Projects" }
-                    ]
-                },
-                about: {
-                    title: "About Me",
-                    text: `I am studying <b class="text-[#162d50] dark:text-yellow-400">Medical Informatics (B.Sc.)</b> at the University of Lübeck with hands-on research and industry experience at the intersection of modern software engineering, AI, and healthcare.
-                    My core focus lies in <b class="text-[#7c4a21] dark:text-amber-300">Medical Imaging (DICOM, CT/MRI)</b>, <b class="text-[#162d50] dark:text-yellow-400">Machine Learning &amp; Deep Learning (PyTorch)</b>, <b class="text-[#7c4a21] dark:text-amber-300">AI Automation (n8n, LLM Agents)</b>, and <b class="text-[#162d50] dark:text-yellow-400">Health-IT Interoperability (HL7 v2, Mirth Connect)</b>.
-                    <br><br>
-                    Whether researching clinical predictive risk models at UKSH, optimizing industrial computer-vision pipelines at BAADER, or engineering autonomous workflows, I prioritize clean architecture, test automation, data quality, and clear technical documentation.`
-                },
-                education: {
-                    title: "Education",
-                    items: [
-                        {
-                            degree: "B. Sc. Medical Informatics",
-                            institution: "University of Lübeck",
-                            period: "2021 – Present",
-                            focus: "Medical Imaging, Deep Learning, Health-IT (HL7/HIS) & Software Engineering"
-                        },
-                        {
-                            degree: "Physical Engineering (Physikalische Technik)",
-                            institution: "FH Münster – University of Applied Sciences",
-                            period: "2018 – 2019",
-                            focus: "Foundations of Physics, Measurement Systems & Engineering Mathematics"
-                        }
-                    ]
-                },
-                skills: {
-                    title: "Skills & Tech Stack",
-                    subtitle: "Technologies, frameworks, and standards across research, industry, and personal builds",
-                    categories: {
-                        prog: "Programming",
-                        imaging: "ML & Medical Imaging",
-                        automation: "AI & Automation",
-                        health: "Health-IT & Data",
-                        tools: "Engineering & Tools",
-                        languages: "Languages"
-                    }
-                },
-                experience: {
-                    title: "Experience",
-                    jobs: [
-                        {
-                            role: "Research Assistant (Wissenschaftlicher Mitarbeiter)",
-                            company: "UKSH – University Medical Center Schleswig-Holstein",
-                            period: "05/2026 – 09/2026",
-                            tag: "Research • ML",
-                            details: [
-                                "Conception and research of machine-learning methods for early detection of suicidal behavior patterns based on clinical data.",
-                                "Feasibility analysis of relevant data modalities and prototypical implementation of robust predictive risk models."
-                            ]
-                        },
-                        {
-                            role: "Front Desk & Event Management",
-                            company: "Hotel Kaiserhof Lübeck",
-                            period: "05/2025 – 07/2026",
-                            tag: "Operations",
-                            details: [
-                                "Guest relations and front-of-house representation.",
-                                "Coordination and organizational planning of large events and corporate functions.",
-                                "Cross-department interface and professional complaint management."
-                            ]
-                        },
-                        {
-                            role: "Working Student – Vision Systems / Medical Imaging & Automation",
-                            company: "BAADER (Nordischer Maschinenbau Rud. Baader GmbH + Co. KG, Lübeck)",
-                            period: "05/2023 – 04/2025",
-                            tag: "Industry • Deep Learning",
-                            details: [
-                                "Processing large image datasets and validating image annotations for developing new deep-learning algorithms.",
-                                "Development and optimization of automation pipelines using Python and shell scripts to improve data-processing efficiency.",
-                                "Collaboration on R&D projects in industrial image processing."
-                            ]
-                        },
-                        {
-                            role: "PC Building & Hardware Tinkering (Hobby)",
-                            company: "Personal Projects",
-                            period: "2012 – Present",
-                            tag: "Hobby • Hardware",
-                            details: [
-                                "Building, upgrading, and troubleshooting custom desktop PCs (macOS & Windows).",
-                                "Small hardware, cooling, and system optimization projects."
-                            ]
-                        }
-                    ]
-                },
-                projects: {
-                    title: "Featured Projects",
-                    subtitle: "Click any card for architecture details, live demos, screenshots & documentation",
-                    filters: {
-                        all: "All",
-                        ai: "AI & Automation",
-                        medical: "Medical & Health-IT",
-                        software: "Software & Games"
-                    },
-                    modal: {
-                        about: "About the Project",
-                        highlights: "Technical Highlights",
-                        gallery: "Documentation & Media",
-                        openDetails: "View Details"
-                    },
-                    list: [
-                        {
-                            id: 1,
-                            category: "medical",
-                            badge: "Deep Learning",
-                            title: "Tumor Segmentation with Deep Learning",
-                            tech: "Python, PyTorch, DICOM, Jupyter",
-                            shortDesc: "End-to-end pipeline for automated detection and segmentation of brain tumors in CT and MRI scans.",
-                            longDesc: "Development and training of a U-Net model for semantic segmentation of gliomas in multimodal MRI scans (BraTS dataset). The pipeline includes preprocessing (bias field correction, normalization), data augmentation, and quantitative evaluation using Dice Score.",
-                            highlights: [
-                                "Multimodal MRI/CT preprocessing & DICOM pipeline",
-                                "PyTorch U-Net architecture with data augmentation",
-                                "Evaluated with Dice Score and live segmentation demo videos"
-                            ]
-                        },
-                        {
-                            id: 4,
-                            category: "ai",
-                            badge: "AI Agent • New",
-                            title: "Autonomous AI Job Application & CV Agent",
-                            tech: "n8n, Gemini AI, Crawl4AI, Docker, Telegram, Google APIs",
-                            shortDesc: "Self-hosted multi-agent pipeline for job discovery, AI CV tailoring, human-in-the-loop approval, and interview scheduling.",
-                            longDesc: "End-to-end automation system running on a local Docker stack (n8n, Crawl4AI, SearXNG). The agent discovers roles via public APIs and web scraping, scores matches against a structured master profile, tailors cover letters and CVs using Gemini, routes drafts for approval via Telegram/iMessage, sends PDF applications over iCloud SMTP, tracks status in Google Sheets, and monitors recruiter replies for conflict-aware scheduling across Google Calendar and University Moodle.",
-                            highlights: [
-                                "Hybrid job ingestion via public APIs & Crawl4AI scraping",
-                                "Human-in-the-loop approval through Telegram & macOS iMessage bridge",
-                                "Automated PDF dispatch (iCloud SMTP), Google Sheets tracking & Calendar sync"
-                            ]
-                        },
-                        {
-                            id: 5,
-                            category: "medical",
-                            badge: "Biosignals • New",
-                            title: "Polar H10 & DGT LiveChess Biometric Monitor",
-                            tech: "Python, BLE PMD, Plux, DGT LiveChess, Signal Processing",
-                            shortDesc: "Real-time synchronization of Polar H10 ECG/heart-rate streams and Plux biosignals with electronic chess moves.",
-                            longDesc: "Multimodal physiological monitoring application synchronizing Polar H10 ECG/HR streams (BLE PMD delta-frame decoding) and Plux biosignals with DGT LiveChess electronic board moves. Features latency calibration, timing analysis scripts, unit tests, and automated session recording pipelines.",
-                            highlights: [
-                                "Real-time Polar H10 BLE PMD ECG & heart-rate stream decoding",
-                                "Synchronized DGT LiveChess (USB/WebSocket) move tracking with latency calibration",
-                                "Modular Python architecture with timing analysis and automated test suite"
-                            ]
-                        },
-                        {
-                            id: 6,
-                            category: "software",
-                            badge: "Full-Stack • New",
-                            title: "Shaghil Mokhak (شغل مخك) – Trivia & Charades Web App",
-                            tech: "Python, Flask, SQLAlchemy, JavaScript, MLX / FLUX AI",
-                            shortDesc: "Interactive Arabic multiplayer team trivia & charades platform with admin CMS and locally generated AI vector cards.",
-                            longDesc: "Full-stack web application built for competitive team trivia and visual charades. Features category-based boards, steal and timer mechanics, seen-question tracking, a comprehensive admin dashboard with media management and database backup/restore, plus custom flat-vector charades illustrations generated locally on Apple Silicon (MLX / FLUX.1-schnell).",
-                            highlights: [
-                                "Flask + SQLAlchemy backend with full Admin CMS & DB backup/restore",
-                                "Interactive team gameplay with timers, steal rounds & media questions",
-                                "Local AI illustration pipeline (Apple Silicon MLX / FLUX.1-schnell)"
-                            ]
-                        },
-                        {
-                            id: 2,
-                            category: "medical",
-                            badge: "Health-IT",
-                            title: "E-Health Interface & HIS Integration",
-                            tech: "HL7 v2, Mirth Connect, SQL, EAV",
-                            shortDesc: "Specification and implementation of HL7 v2 communication channels between hospital systems (HIS/Lab).",
-                            longDesc: "Implementation of robust HL7 v2 interfaces for transmitting patient data (ADT) and laboratory results (ORU). Configuration of Mirth Connect channels with JavaScript transformers and TCP/IP listeners alongside relational & EAV data modeling, CRUD workflows, and data-privacy fundamentals.",
-                            highlights: [
-                                "HL7 v2 message routing (ADT, ORU) with Mirth Connect & TCP/IP",
-                                "Relational and EAV database modeling with CRUD workflows",
-                                "Structured HIS documentation & clinical data-privacy fundamentals"
-                            ]
-                        },
-                        {
-                            id: 3,
-                            category: "software",
-                            badge: "Game Engine",
-                            title: "2D Physics-Based Puzzle Game Engine",
-                            tech: "Java, JavaFX, Maven, Unit Testing",
-                            shortDesc: "Modular game engine with a custom physics engine, particle system, and level editor built in an agile team.",
-                            longDesc: "Component-based 2D game engine developed from scratch. Features custom collision detection and physics, particle systems, an interactive level editor, sandbox mode, comprehensive JavaDoc documentation, and unit testing built using Agile (Scrum).",
-                            highlights: [
-                                "Custom 2D physics and collision engine in Java & JavaFX",
-                                "Built-in level editor, sandbox mode, and event system",
-                                "Maven build pipeline, JavaDoc, and automated unit tests"
-                            ]
-                        }
-                    ]
-                },
-                modal: {
-                    contactTitle: "Get in Touch",
-                    contactSub: "Open to exciting engineering, research & collaboration opportunities",
-                    email: "E-Mail",
-                    website: "Website",
-                    address: "Location",
-                    close: "Close",
-                    copied: "Email address copied!"
-                }
-            }
-        };
-
-        const staticData = {
-            header: {
-                name: "Waheed Abdulbaki Shurbaji",
-                image: "IMG_1039.jpeg"
-            },
-            skills: [
-                {
-                    id: "prog",
-                    icon: "fa-code",
-                    gradient: "from-[#162d50] to-[#0d1b33]",
-                    items: ["Python", "Julia", "Java", "Bash / Zsh", "JavaScript"]
-                },
-                {
-                    id: "imaging",
-                    icon: "fa-brain",
-                    gradient: "from-[#7c4a21] to-[#5a3416]",
-                    items: ["PyTorch", "DICOM", "CT/MRI Segmentation", "Clinical Risk Modeling", "Computer Vision"]
-                },
-                {
-                    id: "automation",
-                    icon: "fa-robot",
-                    gradient: "from-[#b45309] to-[#ca8a04]",
-                    items: ["n8n", "LLM Agents", "Crawl4AI", "Docker", "REST APIs"]
-                },
-                {
-                    id: "health",
-                    icon: "fa-heart-pulse",
-                    gradient: "from-[#1e3a5f] to-[#7c4a21]",
-                    items: ["HL7 v2", "Mirth Connect", "SQL", "EAV Modeling", "FHIR"]
-                },
-                {
-                    id: "tools",
-                    icon: "fa-screwdriver-wrench",
-                    gradient: "from-[#5c3d24] to-[#3f2918]",
-                    items: ["Git", "Maven", "Jupyter / Pluto", "Flask", "Unit Testing"]
-                },
-                {
-                    id: "languages",
-                    icon: "fa-language",
-                    gradient: "from-[#162d50] to-[#8c5a32]",
-                    items: ["Deutsch (C1/Fluent)", "English (Fluent)", "Arabic (Native)"]
-                }
-            ],
-            projectMedia: [
-                { id: 1, cover: "tumor_thumbnail.png", images: ["tumor_thumbnail.png", "MedizinischeBildverarbeitung_GruppeC.pdf", "tumor_segmentation_demo1.mp4", "tumor_segmentation_demo2.mp4"] },
-                { id: 4, cover: customCovers.jobAgent, images: [customCovers.jobAgent] },
-                { id: 5, cover: customCovers.polarH10, images: [customCovers.polarH10] },
-                { id: 6, cover: customCovers.shaghilMokhak, images: [customCovers.shaghilMokhak] },
-                { id: 2, cover: customCovers.hl7Kis, images: [customCovers.hl7Kis, "KIS Documentation.pdf"] },
-                { id: 3, cover: "game_screenshot_1.png", images: ["game_screenshot_1.png", "GameEngine_Manual.pdf", "game_main_menu.png", "game_level_editor.png", "game_sandbox.png", "Start_instructions_when_selected_Level.png"] }
-            ]
-        };
-
-        let currentLang = 'de';
-        let activeFilter = 'all';
-        let revealObserver = null;
-
-        // ==========================================
-        // STATE & INTERACTIONS
-        // ==========================================
-        function setLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('lang', lang);
-            document.documentElement.setAttribute('lang', lang);
-            document.documentElement.setAttribute('dir', 'ltr');
-            renderPortfolio();
-            toggleDropdown(false);
-        }
-
-        function setFilter(category) {
-            activeFilter = category;
-            renderPortfolio(true);
-        }
-
-        function toggleDropdown(forceState) {
-            const menu = document.getElementById('langMenu');
-            if (!menu) return;
-            if (typeof forceState === 'boolean') {
-                menu.classList.toggle('hidden', !forceState);
-            } else {
-                menu.classList.toggle('hidden');
-            }
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const isDark = html.classList.contains('dark');
-            html.classList.toggle('dark', !isDark);
-            localStorage.setItem('theme', isDark ? 'light' : 'dark');
-            updateThemeIcon();
-        }
-
-        function updateThemeIcon() {
-            const isDark = document.documentElement.classList.contains('dark');
-            const icon = document.getElementById('themeIcon');
-            if (icon) {
-                icon.className = isDark ? 'fa-solid fa-sun text-yellow-400' : 'fa-solid fa-moon text-[#162d50]';
-            }
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toastMessage');
-            msgEl.textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2400);
-        }
-
-        function copyEmail() {
-            navigator.clipboard.writeText('waheedshurbaji@icloud.com').then(() => {
-                showToast(translations[currentLang].modal.copied);
-            });
-        }
-
-        function toggleGlobalModal(modalId) {
-            const modal = document.getElementById(modalId);
-            const isHidden = modal.classList.contains('hidden');
-            if (isHidden) {
-                modal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-                if (modalId === 'contactModal') {
-                    const t = translations[currentLang].modal;
-                    document.getElementById('modalContactTitle').textContent = t.contactTitle;
-                    document.getElementById('modalContactSub').textContent = t.contactSub;
-                    document.getElementById('modalEmailLabel').textContent = t.email;
-                    document.getElementById('modalWebsiteLabel').textContent = t.website;
-                    document.getElementById('modalAddressLabel').textContent = t.address;
-                    document.getElementById('modalCloseBtn').textContent = t.close;
-                }
-            } else {
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }
-        }
-
-        function confirmEmail(e) {
-            const msg = currentLang === 'de'
-                ? 'Möchten Sie eine E-Mail an Waheed senden?'
-                : 'Do you want to send an email to Waheed?';
-            if (!confirm(msg)) {
-                e.preventDefault();
-                return false;
-            }
-            return true;
-        }
-
-        function openProject(projectId) {
-            const t = translations[currentLang];
-            const proj = t.projects.list.find(p => p.id === projectId);
-            if (!proj) return;
-            const mediaEntry = staticData.projectMedia.find(p => p.id === proj.id);
-            const allMedia = mediaEntry ? mediaEntry.images : [];
-            const cover = mediaEntry ? mediaEntry.cover : '';
-            const content = document.getElementById('projectModalContent');
-
-            const pdfs = allMedia.filter(item => item.endsWith('.pdf'));
-            const otherMedia = allMedia.filter(item => !item.endsWith('.pdf') && item !== cover);
-
-            const pdfHTML = pdfs.map(pdf => `
-                <div class="w-full h-[500px] rounded-2xl border border-slate-200 dark:border-white/10 shadow-lg mb-6 overflow-hidden relative bg-slate-100 dark:bg-black/40">
-                    <embed src="${pdf}" type="application/pdf" width="100%" height="100%">
-                </div>
-            `).join('');
-
-            const galleryHTML = otherMedia.map(item => {
-                if (item.endsWith('.mp4')) {
-                    return `
-                        <video controls autoplay loop muted playsinline class="w-full aspect-video object-cover rounded-2xl border border-slate-200 dark:border-white/10 shadow-lg">
-                            <source src="${item}" type="video/mp4">
-                        </video>
-                    `;
-                }
-                return `
-                    <img src="${item}" onclick="openLightbox('${item}')" class="w-full rounded-2xl border border-slate-200 dark:border-white/10 shadow-lg cursor-pointer hover:scale-[1.02] transition duration-300" alt="Project screenshot">
-                `;
-            }).join('');
-
-            const highlightsHTML = (proj.highlights || []).map(h => `
-                <li class="flex items-start gap-3 text-stone-600 dark:text-stone-300 text-sm sm:text-base">
-                    <span class="mt-1.5 w-2 h-2 rounded-full bg-gradient-to-r from-[#8c5a32] to-yellow-500 shrink-0"></span>
-                    <span>${h}</span>
-                </li>
-            `).join('');
-
-            const hasMediaSection = pdfs.length > 0 || otherMedia.length > 0;
-
-            content.innerHTML = `
-                <div class="relative h-64 sm:h-72 overflow-hidden rounded-t-3xl">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#fffdf9] dark:from-[#101a30] via-[#091224]/35 to-transparent z-10"></div>
-                    <img src="${cover}" alt="${proj.title}" class="w-full h-full object-cover">
-                    <div class="absolute bottom-6 left-6 right-6 sm:left-8 sm:right-8 z-20">
-                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                            <span class="text-[11px] font-mono font-semibold text-amber-100 bg-gradient-to-r from-[#162d50] to-[#7c4a21] px-3 py-1 rounded-full shadow-md">${proj.badge}</span>
-                            <span class="text-xs font-mono text-[#0d1b33] dark:text-yellow-300 bg-white/90 dark:bg-[#091224]/80 backdrop-blur px-3 py-1 rounded-full border border-[#7c4a21]/25 dark:border-yellow-500/30">${proj.tech}</span>
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0d1b33] dark:text-white tracking-tight">${proj.title}</h2>
-                    </div>
-                </div>
-
-                <div class="p-6 sm:p-8 space-y-8">
-                    <div>
-                        <h3 class="text-lg font-bold text-[#0d1b33] dark:text-white mb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-info text-[#7c4a21] dark:text-yellow-400"></i> ${t.projects.modal.about}
-                        </h3>
-                        <p class="text-stone-600 dark:text-stone-300 leading-relaxed text-base sm:text-lg">${proj.longDesc}</p>
-                    </div>
-
-                    ${highlightsHTML ? `
-                        <div class="p-5 sm:p-6 rounded-2xl bg-[#faf7f2] dark:bg-[#162542]/60 border border-[#7c4a21]/15 dark:border-yellow-500/15">
-                            <h3 class="text-base font-bold text-[#0d1b33] dark:text-white mb-3.5 flex items-center gap-2">
-                                <i class="fa-solid fa-layer-group text-[#162d50] dark:text-amber-300"></i> ${t.projects.modal.highlights}
-                            </h3>
-                            <ul class="space-y-2.5">${highlightsHTML}</ul>
-                        </div>
-                    ` : ''}
-
-                    ${hasMediaSection ? `
-                        <div>
-                            <h3 class="text-lg font-bold text-[#0d1b33] dark:text-white mb-4 flex items-center gap-2">
-                                <i class="fa-solid fa-photo-film text-[#7c4a21] dark:text-yellow-400"></i> ${t.projects.modal.gallery}
-                            </h3>
-                            ${pdfHTML}
-                            ${galleryHTML ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${galleryHTML}</div>` : ''}
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-
-            toggleGlobalModal('projectModal');
-        }
-
-        function openLightbox(src) {
-            const modal = document.getElementById('lightboxModal');
-            const img = document.getElementById('lightboxImage');
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-            setTimeout(() => {
-                img.src = src;
-                img.classList.remove('scale-95', 'opacity-0');
-                img.classList.add('scale-100', 'opacity-100');
-            }, 10);
-        }
-
-        function closeLightbox() {
-            const modal = document.getElementById('lightboxModal');
-            const img = document.getElementById('lightboxImage');
-            img.classList.remove('scale-100', 'opacity-100');
-            img.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                if (document.getElementById('projectModal').classList.contains('hidden')) {
-                    document.body.style.overflow = '';
-                }
-                img.src = '';
-            }, 260);
-        }
-
-        // ==========================================
-        // INTERACTIVE CONSTELLATION CANVAS
-        // ==========================================
-        const canvas = document.getElementById('constellation-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        const mouse = { x: null, y: null, radius: 165 };
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            const count = Math.min(72, Math.max(28, Math.floor((canvas.width * canvas.height) / 22000)));
-            particles = Array.from({ length: count }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.55,
-                vy: (Math.random() - 0.5) * 0.55,
-                r: Math.random() * 2 + 1.2,
-                hue: Math.random() > 0.5 ? 'cyan' : (Math.random() > 0.5 ? 'violet' : 'pink')
-            }));
-        }
-
-        function drawConstellation() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const isDark = document.documentElement.classList.contains('dark');
-            const palette = isDark
-                ? { cyan: 'rgba(234,179,8,0.48)', violet: 'rgba(180,115,56,0.46)', pink: 'rgba(148,163,184,0.38)', line: [217, 160, 65] }
-                : { cyan: 'rgba(22,45,80,0.42)', violet: 'rgba(124,74,33,0.40)', pink: 'rgba(202,138,4,0.42)', line: [124, 74, 33] };
-
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-                // Subtle magnetic attraction toward cursor
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = mouse.x - p.x;
-                    const dy = mouse.y - p.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < mouse.radius && dist > 1) {
-                        p.x += (dx / dist) * 0.35;
-                        p.y += (dy / dist) * 0.35;
-                    }
-                }
-
-                ctx.beginPath();
-                ctx.fillStyle = palette[p.hue];
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const q = particles[j];
-                    const dist = Math.hypot(p.x - q.x, p.y - q.y);
-                    if (dist < 145) {
-                        const alpha = (1 - dist / 145) * (isDark ? 0.22 : 0.16);
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(${palette.line[0]}, ${palette.line[1]}, ${palette.line[2]}, ${alpha})`;
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(q.x, q.y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(drawConstellation);
-        }
-
-        // ==========================================
-        // SPOTLIGHT & 3D TILT + SCROLL REVEAL
-        // ==========================================
-        function bindInteractiveEffects(skipRevealHide = false) {
-            // Scroll Reveal
-            if (revealObserver) revealObserver.disconnect();
-            const reveals = document.querySelectorAll('.reveal');
-
-            if (skipRevealHide) {
-                reveals.forEach(el => el.classList.add('is-visible'));
-            } else {
-                revealObserver = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            revealObserver.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
-                reveals.forEach(el => revealObserver.observe(el));
-            }
-
-            // Cursor Spotlight + Subtle 3D Tilt on Cards
-            document.querySelectorAll('.spotlight-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    card.style.setProperty('--mouse-x', `${x}px`);
-                    card.style.setProperty('--mouse-y', `${y}px`);
-
-                    if (card.dataset.tilt === 'true' && window.innerWidth >= 1024) {
-                        const rotateX = ((y / rect.height) - 0.5) * -5;
-                        const rotateY = ((x / rect.width) - 0.5) * 5;
-                        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-                    }
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = '';
-                });
-            });
-        }
-
-        // ==========================================
-        // RENDER PORTFOLIO
-        // ==========================================
-        function renderPortfolio(isFilterUpdate = false) {
-            const t = translations[currentLang];
-            const app = document.getElementById('app');
-
-            const filteredProjects = activeFilter === 'all'
-                ? t.projects.list
-                : t.projects.list.filter(p => p.category === activeFilter);
-
-            const headerHTML = `
-                <header class="glass-nav sticky top-0 z-40 transition-all">
-                    <div class="max-w-7xl mx-auto px-5 sm:px-6 py-3.5 flex justify-between items-center gap-4">
-                        <a href="#" class="font-extrabold text-lg sm:text-xl tracking-tight flex items-center gap-2.5 group">
-                            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#162d50] via-[#7c4a21] to-[#ca8a04] text-amber-100 flex items-center justify-center text-sm font-black shadow-md shadow-[#162d50]/25 group-hover:scale-105 transition">WS</span>
-                            <span class="text-[#0d1b33] dark:text-white hidden sm:inline">${staticData.header.name}</span>
-                        </a>
-
-                        <nav class="hidden md:flex items-center gap-1 bg-slate-200/60 dark:bg-white/5 p-1 rounded-full border border-slate-300/50 dark:border-white/10 text-sm font-medium">
-                            <a href="#about" class="px-4 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">${t.nav.about}</a>
-                            <a href="#skills" class="px-4 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">${t.nav.skills}</a>
-                            <a href="#experience" class="px-4 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">${t.nav.experience}</a>
-                            <a href="#projects" class="px-4 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">${t.nav.projects}</a>
-                        </nav>
-
-                        <div class="flex items-center gap-2.5">
-                            <button onclick="toggleTheme()" aria-label="Toggle Theme"
-                                class="w-10 h-10 rounded-full bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/10 hover:scale-105 transition flex items-center justify-center shadow-sm">
-                                <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
-                            </button>
-
-                            <div class="relative" id="langDropdownContainer">
-                                <button onclick="toggleDropdown()"
-                                    class="h-10 px-3.5 rounded-full bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white hover:scale-105 transition flex items-center gap-2 font-semibold text-sm shadow-sm">
-                                    <span>${t.header.flag}</span>
-                                    <span class="hidden sm:inline">${t.header.code}</span>
-                                    <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
-                                </button>
-                                <div id="langMenu" class="hidden absolute top-12 right-0 w-36 bg-[#fffdf9] dark:bg-[#101a30] border border-[#7c4a21]/20 dark:border-yellow-500/20 rounded-2xl shadow-2xl overflow-hidden z-50">
-                                    <button onclick="setLanguage('de')" class="w-full text-left px-4 py-3 text-sm hover:bg-amber-50 dark:hover:bg-white/5 flex items-center gap-3 ${currentLang === 'de' ? 'text-[#7c4a21] dark:text-yellow-400 font-bold' : 'text-stone-600 dark:text-stone-300'}">
-                                        <span>🇩🇪</span> Deutsch
-                                    </button>
-                                    <button onclick="setLanguage('en')" class="w-full text-left px-4 py-3 text-sm hover:bg-amber-50 dark:hover:bg-white/5 flex items-center gap-3 ${currentLang === 'en' ? 'text-[#7c4a21] dark:text-yellow-400 font-bold' : 'text-stone-600 dark:text-stone-300'}">
-                                        <span>🇺🇸</span> English
-                                    </button>
-                                </div>
-                            </div>
-
-                            <button onclick="toggleGlobalModal('contactModal')"
-                                class="btn-vibrant text-white px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-md shadow-[#7c4a21]/25">
-                                <i class="fa-solid fa-paper-plane text-xs"></i>
-                                <span class="hidden sm:inline">${t.header.contact}</span>
-                            </button>
-                        </div>
-                    </div>
-                </header>
-            `;
-
-            const heroHTML = `
-                <section class="min-h-[76vh] flex flex-col justify-center items-center text-center px-6 pt-16 pb-12 relative">
-                    <div class="hero-enter relative mb-8 group animate-float">
-                        <div class="absolute -inset-2 avatar-ring rounded-full blur-md opacity-45 group-hover:opacity-75 animate-spin-slow transition duration-500"></div>
-                        <div class="relative p-[3.5px] rounded-full avatar-ring shadow-2xl">
-                            <img src="${staticData.header.image}" alt="${staticData.header.name}"
-                                class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full border-4 border-[#faf7f2] dark:border-[#091224] object-cover bg-stone-200 dark:bg-[#0d1b33]">
-                        </div>
-                    </div>
-
-                    <div class="hero-enter space-y-4 max-w-3xl" style="animation-delay: 100ms;">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-mono font-medium text-[#7c4a21] dark:text-yellow-300 shadow-sm">
-                            <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
-                            ${t.header.badge}
-                        </div>
-
-                        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08]">
-                            <span class="text-gradient">${staticData.header.name}</span>
-                        </h1>
-
-                        <p class="text-xl sm:text-2xl text-stone-600 dark:text-stone-300 font-light">
-                            ${t.header.title} <span class="text-stone-400 mx-1.5">•</span>
-                            <span class="font-semibold text-[#162d50] dark:text-amber-300">${t.header.uni}</span>
-                        </p>
-                    </div>
-
-                    <div class="hero-enter mt-9 flex flex-wrap justify-center gap-4" style="animation-delay: 200ms;">
-                        <a href="#projects" class="btn-vibrant px-8 py-3.5 rounded-full text-white font-bold shadow-lg shadow-[#7c4a21]/25 flex items-center gap-2.5">
-                            <span>${t.hero.portfolioBtn}</span>
-                            <i class="fa-solid fa-arrow-down text-xs"></i>
-                        </a>
-                        <button onclick="toggleGlobalModal('contactModal')"
-                            class="px-8 py-3.5 rounded-full glass text-[#0d1b33] dark:text-white font-semibold hover:border-[#7c4a21]/60 dark:hover:border-yellow-400/50 hover:-translate-y-0.5 transition flex items-center gap-2.5 shadow-sm">
-                            <i class="fa-regular fa-envelope text-[#7c4a21] dark:text-yellow-400"></i>
-                            <span>${t.hero.contactBtn}</span>
-                        </button>
-                    </div>
-
-                    <!-- Vibrant Quick Stats Strip -->
-                    <div class="hero-enter mt-14 grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl w-full" style="animation-delay: 300ms;">
-                        ${t.hero.highlights.map(h => `
-                            <div class="glass rounded-2xl p-4 sm:p-5 text-center shadow-sm hover:-translate-y-1 transition duration-300">
-                                <div class="text-lg sm:text-2xl font-extrabold text-gradient">${h.value}</div>
-                                <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">${h.label}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-            `;
-
-            const aboutHTML = `
-                <section id="about" class="max-w-7xl mx-auto px-6 py-12 scroll-mt-24">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                        <div class="lg:col-span-7 reveal">
-                            <div class="glass spotlight-card p-8 sm:p-10 rounded-3xl h-full relative overflow-hidden shadow-lg dark:shadow-none">
-                                <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-[#162d50] via-[#8c5a32] to-yellow-500"></div>
-                                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0d1b33] dark:text-white mb-5 flex items-center gap-3">
-                                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#162d50] to-[#0d1b33] text-yellow-400 flex items-center justify-center text-base shadow-md">
-                                        <i class="fa-solid fa-user-tie"></i>
-                                    </span>
-                                    ${t.about.title}
-                                </h2>
-                                <div class="text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-300">
-                                    ${t.about.text}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5 reveal reveal-delay-1">
-                            <div class="glass spotlight-card p-8 sm:p-10 rounded-3xl h-full relative overflow-hidden shadow-lg dark:shadow-none">
-                                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-yellow-500/12 to-transparent rounded-bl-full pointer-events-none"></div>
-                                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0d1b33] dark:text-white mb-6 flex items-center gap-3">
-                                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7c4a21] to-[#5a3416] text-amber-200 flex items-center justify-center text-base shadow-md">
-                                        <i class="fa-solid fa-graduation-cap"></i>
-                                    </span>
-                                    ${t.education.title}
-                                </h2>
-                                <div class="space-y-5">
-                                    ${t.education.items.map(edu => `
-                                        <div class="p-4 rounded-2xl bg-[#faf7f2] dark:bg-[#162542]/60 border border-[#7c4a21]/15 dark:border-yellow-500/15 hover:border-yellow-500/50 transition">
-                                            <div class="flex items-start justify-between gap-2 mb-1">
-                                                <h3 class="font-bold text-[#0d1b33] dark:text-white text-base">${edu.degree}</h3>
-                                                <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#162d50]/10 dark:bg-yellow-500/15 text-[#162d50] dark:text-yellow-300 whitespace-nowrap">${edu.period}</span>
-                                            </div>
-                                            <div class="text-sm font-semibold text-[#7c4a21] dark:text-amber-300 mb-1.5">${edu.institution}</div>
-                                            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">${edu.focus}</p>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            `;
-
-            const skillsHTML = `
-                <section id="skills" class="max-w-7xl mx-auto px-6 py-16 scroll-mt-24">
-                    <div class="reveal mb-10">
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0d1b33] dark:text-white tracking-tight flex items-center gap-3">
-                            <span class="w-2 h-9 rounded-full bg-gradient-to-b from-[#162d50] via-[#8c5a32] to-yellow-500"></span>
-                            ${t.skills.title}
-                        </h2>
-                        <p class="text-stone-500 dark:text-stone-400 mt-2 ml-5 text-sm sm:text-base">${t.skills.subtitle}</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                        ${staticData.skills.map((skill, idx) => `
-                            <div class="reveal reveal-delay-${(idx % 3) + 1} glass spotlight-card p-6 rounded-3xl shadow-sm dark:shadow-none group" data-tilt="true">
-                                <div class="relative z-10">
-                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${skill.gradient} text-amber-100 flex items-center justify-center text-xl mb-5 shadow-md group-hover:scale-110 group-hover:rotate-3 transition duration-300">
-                                        <i class="fa-solid ${skill.icon}"></i>
-                                    </div>
-                                    <h3 class="font-bold text-[#0d1b33] dark:text-white mb-4 text-lg">${t.skills.categories[skill.id]}</h3>
-                                    <div class="flex flex-wrap gap-2">
-                                        ${skill.items.map(item => `
-                                            <span class="bg-[#faf7f2] dark:bg-[#162542]/75 text-[#1c1917] dark:text-stone-200 border border-[#7c4a21]/15 dark:border-yellow-500/15 group-hover:border-yellow-500/45 text-xs font-mono px-3 py-1.5 rounded-xl font-medium transition">${item}</span>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-            `;
-
-            const experienceHTML = `
-                <section id="experience" class="max-w-7xl mx-auto px-6 py-16 scroll-mt-24">
-                    <div class="reveal mb-10">
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0d1b33] dark:text-white tracking-tight flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#162d50] to-[#0d1b33] text-yellow-400 flex items-center justify-center text-lg shadow-md">
-                                <i class="fa-solid fa-briefcase"></i>
-                            </span>
-                            ${t.experience.title}
-                        </h2>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        ${t.experience.jobs.map((job, idx) => `
-                            <div class="reveal reveal-delay-${(idx % 2) + 1} glass spotlight-card p-7 rounded-3xl shadow-sm dark:shadow-none relative overflow-hidden group">
-                                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#162d50] via-[#8c5a32] to-yellow-500 opacity-75 group-hover:opacity-100 transition"></div>
-                                <div class="relative z-10">
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                        <span class="text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#7c4a21]/10 dark:bg-yellow-500/12 text-[#7c4a21] dark:text-yellow-300 border border-[#7c4a21]/20 dark:border-yellow-500/20">${job.tag}</span>
-                                        <span class="text-xs font-mono font-semibold text-amber-100 bg-gradient-to-r from-[#162d50] to-[#7c4a21] px-3 py-1 rounded-full shadow-sm">${job.period}</span>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-[#0d1b33] dark:text-white mb-1">${job.role}</h3>
-                                    <div class="text-sm font-semibold text-[#7c4a21] dark:text-amber-300 mb-4">${job.company}</div>
-                                    <ul class="space-y-2 text-stone-600 dark:text-stone-300 text-sm leading-relaxed">
-                                        ${job.details.map(d => `
-                                            <li class="flex items-start gap-2.5">
-                                                <i class="fa-solid fa-chevron-right text-[10px] mt-1.5 text-yellow-600 dark:text-yellow-400 shrink-0"></i>
-                                                <span>${d}</span>
-                                            </li>
-                                        `).join('')}
-                                    </ul>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-            `;
-
-            const filterButtonsHTML = ['all', 'ai', 'medical', 'software'].map(key => `
-                <button onclick="setFilter('${key}')"
-                    class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition duration-300 ${activeFilter === key ? 'filter-pill-active' : 'glass text-[#1c1917] dark:text-stone-300 hover:border-yellow-500/60'}">
-                    ${t.projects.filters[key]}
-                </button>
-            `).join('');
-
-            const projectsHTML = `
-                <section id="projects" class="max-w-7xl mx-auto px-6 py-16 scroll-mt-24">
-                    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-                        <div>
-                            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0d1b33] dark:text-white tracking-tight flex items-center gap-3">
-                                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7c4a21] to-[#ca8a04] text-amber-50 flex items-center justify-center text-lg shadow-md">
-                                    <i class="fa-solid fa-layer-group"></i>
-                                </span>
-                                ${t.projects.title}
-                            </h2>
-                            <p class="text-stone-500 dark:text-stone-400 mt-2 text-sm sm:text-base">${t.projects.subtitle}</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">${filterButtonsHTML}</div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        ${filteredProjects.map((proj, idx) => {
-                            const mediaEntry = staticData.projectMedia.find(p => p.id === proj.id);
-                            const cover = mediaEntry ? mediaEntry.cover : '';
-                            return `
-                                <article onclick="openProject(${proj.id})" data-tilt="true"
-                                    class="reveal reveal-delay-${(idx % 3) + 1} glass spotlight-card rounded-3xl p-5 cursor-pointer group flex flex-col justify-between shadow-sm dark:shadow-none">
-                                    <div class="relative z-10">
-                                        <div class="mb-4 h-48 rounded-2xl bg-[#091224] overflow-hidden border border-[#7c4a21]/20 dark:border-yellow-500/20 relative">
-                                            <img src="${cover}" alt="${proj.title}"
-                                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                            <div class="absolute inset-0 bg-gradient-to-t from-[#091224]/70 via-transparent to-transparent"></div>
-                                            <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#091224]/70 backdrop-blur text-yellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:translate-x-0 translate-x-2 transition duration-300">
-                                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                                            </div>
-                                            <div class="absolute bottom-2.5 left-3 right-3">
-                                                <span class="inline-block bg-[#091224]/80 backdrop-blur-md text-yellow-300 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-lg border border-yellow-500/25 truncate max-w-full">${proj.tech}</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="mb-2">
-                                            <span class="inline-block bg-[#7c4a21]/10 dark:bg-yellow-500/15 text-[#7c4a21] dark:text-yellow-300 border border-[#7c4a21]/20 dark:border-yellow-500/25 text-[10px] font-mono uppercase font-bold px-2.5 py-1 rounded-full">${proj.badge}</span>
-                                        </div>
-
-                                        <h3 class="text-xl font-bold text-[#0d1b33] dark:text-white mb-2.5 group-hover:text-[#7c4a21] dark:group-hover:text-yellow-400 transition-colors leading-snug">
-                                            ${proj.title}
-                                        </h3>
-                                        <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed line-clamp-3">
-                                            ${proj.shortDesc}
-                                        </p>
-                                    </div>
-
-                                    <div class="relative z-10 mt-5 pt-4 border-t border-[#7c4a21]/15 dark:border-yellow-500/15 flex items-center justify-between text-xs font-semibold text-[#162d50] dark:text-yellow-400">
-                                        <span>${t.projects.modal.openDetails}</span>
-                                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
-                                    </div>
-                                </article>
-                            `;
-                        }).join('')}
-                    </div>
-                </section>
-            `;
-
-            const footerHTML = `
-                <footer class="text-center py-12 px-6 text-stone-500 dark:text-stone-400 text-sm bg-[#fffdf9]/80 dark:bg-[#091224]/90 backdrop-blur-md border-t border-[#7c4a21]/15 dark:border-yellow-500/15 mt-16 relative overflow-hidden flex flex-col items-center">
-                    <div class="relative z-10 mb-6">
-                        <a href="https://www.checkdomain.de/unternehmen/garantie/ssl/popup/"
-                           onclick="window.open(this.href + '?host=' + window.location.host,'','height=600,width=560,scrollbars=yes'); return false;">
-                            <img src="https://www.checkdomain.de/assets/bundles/web/app/widget/seal/img/ssl_certificate/de/150x150.png?20260520-124251"
-                                 alt="SSL-Zertifikat" class="w-24 h-auto hover:scale-105 transition" />
-                        </a>
-                    </div>
-                    <div class="relative z-10 font-medium">&copy; 2026 Waheed Abdulbaki Shurbaji &bull; Lübeck, Germany</div>
-                    <div class="hidden dark:block absolute bottom-0 left-1/2 -translate-x-1/2 w-[560px] h-36 bg-gradient-to-r from-[#162d50]/25 via-[#8c5a32]/20 to-yellow-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-                </footer>
-            `;
-
-            app.innerHTML = headerHTML + heroHTML + aboutHTML + skillsHTML + experienceHTML + projectsHTML + footerHTML;
-            updateThemeIcon();
-            bindInteractiveEffects(isFilterUpdate);
-        }
-
-        // ==========================================
-        // INITIALIZATION
-        // ==========================================
-        (function init() {
-            const savedTheme = localStorage.getItem('theme');
-            const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-
-            const savedLang = localStorage.getItem('lang');
-            setLanguage(savedLang === 'en' ? 'en' : 'de');
-
-            // Canvas Animation
-            resizeCanvas();
-            drawConstellation();
-
-            let lastWidth = window.innerWidth;
-            window.addEventListener('resize', () => {
-                if (window.innerWidth === lastWidth) return;
-                lastWidth = window.innerWidth;
-                resizeCanvas();
-            });
-
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            });
-            window.addEventListener('mouseout', () => {
-                mouse.x = null;
-                mouse.y = null;
-            });
-
-            // Scroll Progress Bar
-            window.addEventListener('scroll', () => {
-                const scrollTop = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-                document.getElementById('scrollProgress').style.width = `${pct}%`;
-            }, { passive: true });
-
-            // Backdrop Close for Modals
-            ['contactModal', 'projectModal'].forEach(id => {
-                document.getElementById(id).addEventListener('click', function (e) {
-                    if (e.target === this) toggleGlobalModal(id);
-                });
-            });
-
-            // Close Language Dropdown on Outside Click
-            document.addEventListener('click', (e) => {
-                if (!e.target.closest('#langDropdownContainer')) {
-                    toggleDropdown(false);
-                }
-            });
-
-            // Escape Key Support
-            document.addEventListener('keydown', (e) => {
-                if (e.key !== 'Escape') return;
-                if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
-                    closeLightbox();
-                } else if (!document.getElementById('projectModal').classList.contains('hidden')) {
-                    toggleGlobalModal('projectModal');
-                } else if (!document.getElementById('contactModal').classList.contains('hidden')) {
-                    toggleGlobalModal('contactModal');
-                }
-            });
-        })();
-    </script>
+  </header>
+
+  <!-- Full-Screen Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <a href="#about" data-mobile-link data-i18n="nav.about">Über mich</a>
+      <a href="#featured" data-mobile-link data-i18n="nav.featured">Fokus</a>
+      <a href="#experience" data-mobile-link data-i18n="nav.experience">Erfahrung</a>
+      <a href="#projects" data-mobile-link data-i18n="nav.projects">Projekte</a>
+      <a href="#skills" data-mobile-link data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-mobile-link data-i18n="nav.contact">Kontakt</a>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <!-- 2. Hero (Dark) -->
+    <section id="top" class="band band--dark hero">
+      <div class="container">
+        <div class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">Lübeck, Deutschland • Medizinische Informatik</div>
+        <h1 class="hero-title" data-i18n="hero.title">Waheed Abdulbaki Shurbaji</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Medizinische Informatik, klinische KI-Pipelines und medizinische Bildverarbeitung.</p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn--coral" data-i18n="hero.ctaProjects">Projekte ansehen</a>
+          <a href="#contact" class="btn btn--outline-dark" data-i18n="hero.ctaContact">Kontakt aufnehmen</a>
+        </div>
+
+        <div class="hero-visual-wrap" id="heroVisual">
+          <div class="hero-visual-frame">
+            <img src="assets/media/portrait.jpg" alt="Portrait of Waheed Abdulbaki Shurbaji" width="420" height="462" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About — Word-by-Word Scroll Reveal (Light) -->
+    <section id="about" class="band band--light">
+      <div class="container">
+        <div class="eyebrow reveal" data-i18n="about.eyebrow">Über mich</div>
+        <p class="about-statement" id="aboutStatement"></p>
+
+        <div class="about-meta reveal">
+          <div>
+            <span class="about-meta-label" data-i18n="about.meta.studyLabel">Studium</span>
+            <span class="about-meta-value" data-i18n="about.meta.studyValue">B.Sc. Medizinische Informatik, Universität zu Lübeck</span>
+          </div>
+          <div>
+            <span class="about-meta-label" data-i18n="about.meta.researchLabel">Forschung</span>
+            <span class="about-meta-value" data-i18n="about.meta.researchValue">Klinik für Psychiatrie, UKSH Lübeck</span>
+          </div>
+          <div>
+            <span class="about-meta-label" data-i18n="about.meta.locationLabel">Standort</span>
+            <span class="about-meta-value" data-i18n="about.meta.locationValue">Lübeck, Deutschland</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Project — Pinned Scroll Section on Desktop, Stacked on Mobile / Reduced Motion (Dark) -->
+    <section id="featured" class="band band--dark featured-section">
+      <div class="container">
+        <div class="eyebrow reveal" data-i18n="featured.eyebrow">Ausgewähltes Projekt</div>
+        <h2 class="section-title reveal" data-i18n="featured.title">Hirntumor-Segmentierung aus MRT-Scans</h2>
+        <p class="section-lead reveal" data-i18n="featured.lead">
+          Zweistufige klassische Bildverarbeitungs-Pipeline auf multimodalen BraTS-2020-MRT-Daten (FLAIR &amp; T1ce) — von der Normalisierung bis zur Dice-Evaluation.
+        </p>
+
+        <div class="featured-layout">
+          <!-- Desktop Sticky/Pinned Visual Stage -->
+          <div class="featured-stage" aria-live="polite">
+            <div class="featured-slide is-active" data-slide="0">
+              <img src="assets/media/tumor_thumbnail.jpg" alt="MRI brain tumor segmentation overview" loading="lazy">
+            </div>
+            <div class="featured-slide" data-slide="1">
+              <video class="lazy-video" muted playsinline controls preload="none" poster="assets/media/tumor_demo1_poster.jpg" data-src="assets/media/tumor_demo1.mp4" aria-label="MRI tumor segmentation demo 1"></video>
+            </div>
+            <div class="featured-slide" data-slide="2">
+              <video class="lazy-video" muted playsinline controls preload="none" poster="assets/media/tumor_demo2_poster.jpg" data-src="assets/media/tumor_demo2.mp4" aria-label="MRI tumor segmentation demo 2"></video>
+            </div>
+          </div>
+
+          <!-- Narrative Steps (Stacked with inline media on mobile & reduced motion) -->
+          <div class="featured-steps" id="featuredSteps"></div>
+        </div>
+
+        <div class="featured-cta reveal">
+          <button type="button" class="btn btn--coral" id="openFeaturedBtn" data-i18n="featured.cta">Vollständige Dokumentation &amp; Demos öffnen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Experience Timeline (Light) -->
+    <section id="experience" class="band band--light">
+      <div class="container">
+        <div class="eyebrow reveal" data-i18n="experience.eyebrow">Werdegang</div>
+        <h2 class="section-title reveal" data-i18n="experience.title">Erfahrung</h2>
+        <p class="section-lead reveal" data-i18n="experience.lead">Forschung, industrielle Bildverarbeitung und IT-Beratung.</p>
+
+        <ol class="timeline" id="experienceList"></ol>
+      </div>
+    </section>
+
+    <!-- 6. Projects Bento Grid (Dark) -->
+    <section id="projects" class="band band--dark">
+      <div class="container">
+        <div class="eyebrow reveal" data-i18n="projects.eyebrow">Ausgewählte Arbeiten</div>
+        <h2 class="section-title reveal" data-i18n="projects.title">Projekte</h2>
+        <p class="section-lead reveal" data-i18n="projects.lead">Jede Karte öffnet Details, Dokumentation und Medien.</p>
+
+        <div class="bento-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Skills (Light) -->
+    <section id="skills" class="band band--light">
+      <div class="container">
+        <div class="eyebrow reveal" data-i18n="skills.eyebrow">Kompetenzen</div>
+        <h2 class="section-title reveal" data-i18n="skills.title">Skills &amp; Technologien</h2>
+        <p class="section-lead reveal" data-i18n="skills.lead">Strukturiert nach Fachgebieten — ohne Prozentbalken.</p>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Contact CTA (Dark) -->
+    <section id="contact" class="band band--dark">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="eyebrow" data-i18n="contact.eyebrow">Kontakt</div>
+          <h2 class="contact-headline" data-i18n="contact.title">Lass uns sprechen.</h2>
+          <p class="contact-sub" data-i18n="contact.sub">
+            Offen für spannende Aufgaben in Medizinischer Informatik, KI-Engineering, medizinischer Bildverarbeitung und Softwareentwicklung.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:waheedshurbaji@icloud.com" class="btn btn--coral" data-i18n="contact.emailBtn">E-Mail schreiben</a>
+            <button type="button" class="btn btn--outline-dark" id="copyEmailBtn" data-i18n="contact.copyBtn">waheedshurbaji@icloud.com kopieren</button>
+          </div>
+          <p class="contact-location" data-i18n="contact.location">Lübeck, Schleswig-Holstein, Deutschland</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer (Light) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Waheed Abdulbaki Shurbaji</div>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Live Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Self-hosted GSAP + ScrollTrigger (used strictly for the desktop pinned featured project) -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
 
 </html>

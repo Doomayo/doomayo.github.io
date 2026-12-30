@@ -1,0 +1,1060 @@
+/* ==========================================================================
+   Waheed Abdulbaki Shurbaji — Portfolio Logic
+   - Bilingual DE / EN content (verified against repo documents)
+   - Word-by-word About reveal on scroll
+   - Hero visual subtle scale/fade on scroll
+   - GSAP ScrollTrigger pinned section (desktop + no-reduced-motion only)
+   - Lazy-loaded muted videos with poster images
+   - Accessible project detail modal + mobile full-screen menu
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const CONTENT = {
+    de: {
+      skip: "Zum Inhalt springen",
+      nav: {
+        about: "Über mich",
+        featured: "Fokus",
+        experience: "Erfahrung",
+        projects: "Projekte",
+        skills: "Skills",
+        contact: "Kontakt",
+      },
+      hero: {
+        eyebrow: "Lübeck, Deutschland • Medizinische Informatik",
+        title: "Waheed Abdulbaki Shurbaji",
+        subtitle: "Medizinische Informatik, klinische KI-Pipelines und medizinische Bildverarbeitung.",
+        ctaProjects: "Projekte ansehen",
+        ctaContact: "Kontakt aufnehmen",
+      },
+      about: {
+        eyebrow: "Über mich",
+        statement:
+          "Ich bin B.Sc.-Student der Medizinischen Informatik an der Universität zu Lübeck. Als Werkstudent in der Klinik für Psychiatrie am UKSH Lübeck arbeite ich an großskaliger Textannotation, KI-Pipelines für prädiktive Gesundheitsmodelle und Risikoprävention. Zuvor unterstützte ich bei Baader Projekte in der medizinischen Bildverarbeitung und Automatisierung — ergänzt durch meine selbstständige Tätigkeit als IT-Berater.",
+        meta: {
+          studyLabel: "Studium",
+          studyValue: "B.Sc. Medizinische Informatik, Universität zu Lübeck",
+          researchLabel: "Forschung",
+          researchValue: "Klinik für Psychiatrie, UKSH Lübeck",
+          locationLabel: "Standort",
+          locationValue: "Lübeck, Deutschland",
+        },
+      },
+      featured: {
+        eyebrow: "Ausgewähltes Projekt",
+        title: "Hirntumor-Segmentierung aus MRT-Scans",
+        lead: "Zweistufige klassische Bildverarbeitungs-Pipeline auf multimodalen BraTS-2020-MRT-Daten (FLAIR & T1ce) — von der Normalisierung bis zur Dice-Evaluation.",
+        cta: "Vollständige Dokumentation & Demos öffnen",
+        steps: [
+          {
+            num: "01",
+            title: "Preprocessing & Ödem-Segmentierung (FLAIR)",
+            text: "1.–99.-Perzentil-Clipping und Min-Max-Normalisierung auf [0, 255]. Seed-Extraktion (253–255), Region Growing, morphologische Operatoren (Opening, Closing, Fillhole, Erosion) und Extraktion der größten Komponente.",
+            mediaType: "image",
+            src: "assets/media/tumor_thumbnail.jpg",
+            alt: "Übersicht der MRT-Hirntumorsegmentierung",
+          },
+          {
+            num: "02",
+            title: "Tumorkern-Extraktion innerhalb des Ödems (T1ce)",
+            text: "Übertragung der Ödem-Maske auf T1ce-Scans zum Zuschneiden der Zielregion, gefolgt von einer zweistufigen Tumorsegmentierung mit Postprocessing und anschließender Fusion beider Ergebnisse.",
+            mediaType: "video",
+            src: "assets/media/tumor_demo1.mp4",
+            poster: "assets/media/tumor_demo1_poster.jpg",
+            alt: "Demo 1 der MRT-Tumorsegmentierung",
+          },
+          {
+            num: "03",
+            title: "Quantitative Evaluation (Dice-Koeffizient)",
+            text: "Getrennte Auswertung gegen BraTS-2020-Ground-Truth: Tumor-Label erreicht 0,8–0,9 Dice; diffuse Ödemgrenzen bleiben herausfordernder (< 0,5) und zeigen klar die Grenzen rein klassischer Seed-Verfahren.",
+            mediaType: "video",
+            src: "assets/media/tumor_demo2.mp4",
+            poster: "assets/media/tumor_demo2_poster.jpg",
+            alt: "Demo 2 der MRT-Tumorsegmentierung",
+          },
+        ],
+      },
+      experience: {
+        eyebrow: "Werdegang",
+        title: "Erfahrung",
+        lead: "Forschung, industrielle Bildverarbeitung und IT-Beratung.",
+        items: [
+          {
+            role: "Wissenschaftliche Hilfskraft / Werkstudent",
+            org: "Klinik für Psychiatrie, UKSH Lübeck",
+            period: "05/2026 – 09/2026",
+            bullets: [
+              "Großskalige Textannotation klinischer Datensätze.",
+              "Aufbau von KI-Pipelines für prädiktive Gesundheitsmodelle.",
+              "Forschung im Bereich Risikoprävention und datenbasierter Früherkennung.",
+            ],
+          },
+          {
+            role: "Werkstudent — Bildverarbeitung & Automatisierung",
+            org: "Baader, Lübeck",
+            period: "05/2023 – 04/2025",
+            bullets: [
+              "Verarbeitung und Qualitätssicherung großer Bilddatensätze für bildbasierte Algorithmen.",
+              "Entwicklung und Optimierung von Automatisierungs-Pipelines.",
+              "Mitarbeit an Entwicklungsprojekten in der industriellen und medizinischen Bildverarbeitung.",
+            ],
+          },
+          {
+            role: "Selbstständiger IT-Berater",
+            org: "PC-Hardware & Systemberatung (Selbstständig)",
+            period: "2012 – heute",
+            bullets: [
+              "Beratung, Zusammenbau und Wartung individueller Desktop-Systeme (macOS & Windows).",
+              "Fehleranalyse, Kühlungskonzepte und praxisnahe Systemoptimierung.",
+            ],
+          },
+        ],
+      },
+      projects: {
+        eyebrow: "Ausgewählte Arbeiten",
+        title: "Projekte",
+        lead: "Jede Karte öffnet Details, Dokumentation und Medien.",
+        openLabel: "Details öffnen",
+        highlightsTitle: "Verifizierte Highlights",
+        mediaTitle: "Medien & Dokumentation",
+        pdfLabel: "PDF-Dokumentation öffnen",
+        placeholderTag: "PLACEHOLDER",
+        items: [
+          {
+            id: "tumor",
+            span: "bento-card--wide",
+            tag: "Medical Imaging • BraTS 2020",
+            title: "Hirntumor-Segmentierung aus MRT-Scans",
+            shortDesc:
+              "Zweistufige klassische Segmentierungs-Pipeline für Ödem (FLAIR) und Tumor (T1ce) mit Region Growing, Morphologie und Dice-Evaluation.",
+            longDesc:
+              "Gruppenprojekt in der Medizinischen Bildverarbeitung (Gruppe C, Universität zu Lübeck). Die Pipeline vereinheitlicht MRT-Intensitäten per 1.–99.-Perzentil-Clipping und Min-Max-Normalisierung, isoliert das Ödem in FLAIR-Scans mittels Seed-Extraktion, Region Growing und morphologischer Operatoren, überträgt die ROI auf T1ce und fusioniert zwei Tumorsegmentierungs-Durchläufe. Evaluiert auf BraTS-2020-Fällen per Dice-Koeffizient (Tumor: 0,8–0,9).",
+            tech: "FLAIR / T1ce MRT • Region Growing • Morphologie • BraTS 2020 • Dice-Score",
+            highlights: [
+              "1.–99.-Perzentil-Clipping und Min-Max-Normalisierung [0, 255]",
+              "FLAIR-Ödemsegmentierung (Seeds 253–255, Region Growing, Opening/Closing/Fillhole/Erosion)",
+              "T1ce-Tumorkern-Segmentierung mit Fusion; Tumor-Dice-Score 0,8–0,9 auf BraTS 2020",
+            ],
+            cover: "assets/media/tumor_thumbnail.jpg",
+            pdf: "MedizinischeBildverarbeitung_GruppeC.pdf",
+            videos: [
+              { src: "assets/media/tumor_demo1.mp4", poster: "assets/media/tumor_demo1_poster.jpg", label: "Segmentierungs-Demo 1" },
+              { src: "assets/media/tumor_demo2.mp4", poster: "assets/media/tumor_demo2_poster.jpg", label: "Segmentierungs-Demo 2" },
+            ],
+            images: [],
+          },
+          {
+            id: "kis",
+            span: "bento-card--narrow",
+            tag: "Health-IT • JavaFX • HL7",
+            title: "Krankenhausinformationssystem (KIS) & HL7",
+            shortDesc:
+              "JavaFX-17-MVC-Desktop-Anwendung für Patientenaufnahme, Fallverwaltung, Stationsübersicht und HL7-Schnittstelle.",
+            longDesc:
+              "Dokumentierte KIS-Anwendung mit rollenbasierter Anmeldung und Session-Tracking (AppSession), Patientenaufnahme inkl. Auto-Complete-Suche, Mehrfach-Kostenträger-Validierung (exakt 100 % Deckung), Fall- und OP-Statusübersicht sowie einer konfigurierbaren HL7-Schnittstelle (IP/Port, Standard localhost:39069) mit Nachrichtenverlauf. Persistenz über H2-SQL-Datenbank und SLF4J-Logging.",
+            tech: "JavaFX 17+ • MVC & DI • Maven • H2 SQL • SLF4J • HL7",
+            highlights: [
+              "Rollenbasierter Login, AppSession-Auditing und nicht-skalierbares Klinik-Layout (1030×600)",
+              "Patienten- & Fallaufnahme mit Kostenträger-100%-Validierung und Stationsübersicht",
+              "HL7-Kommunikationsschnittstelle mit konfigurierbarem Ziel-Port und Nachrichten-Log",
+            ],
+            placeholder: "Screenshot der KIS-Oberfläche (JavaFX) hier einfügen",
+            pdf: "KIS Documentation.pdf",
+            videos: [],
+            images: [],
+          },
+          {
+            id: "mad-machines",
+            span: "bento-card--narrow",
+            tag: "Softwarepraktikum • JavaFX",
+            title: "Mad Machines — 2D-Physik-Puzzlespiel",
+            shortDesc:
+              "2D-Physik-Puzzlespiel (Java 11+, JavaFX, Maven) mit Editier- und Simulationsmodus zur Evaluierung physikalischen Denkens.",
+            longDesc:
+              "Im Softwarepraktikum (Team aus 4 Entwicklern, Release II – 25.06.2025) entwickeltes, von Crazy Machines inspiriertes 2D-Puzzlespiel für Menschen und KI-Agenten. Bietet Drag-and-Drop-Editiermodus, Physik-Simulation, RestrictedZone-Sperrbereiche, Sandbox, Level-Editor und interaktive Objekte wie Kette, Förderband, Zahnrad, Launcher und Schaufelrad.",
+            tech: "Java 11+ • JavaFX • Maven • 2D-Physik • Level-Editor",
+            highlights: [
+              "Editiermodus (Drag & Drop), Simulationsmodus, Sandbox und Level-Editor",
+              "Physikobjekte: Ball, Planke, Domino, Chain, ConveyorBelt, Gear, Launcher, PaddleWheel",
+              "RestrictedZone-Validierung und reproduzierbarer Start über mvn clean javafx:run",
+            ],
+            cover: "assets/media/game_screenshot_1.jpg",
+            pdf: "GameEngine_Manual.pdf",
+            videos: [],
+            images: [
+              { src: "game_main_menu.png", alt: "Mad Machines Hauptmenü" },
+              { src: "game_level_editor.png", alt: "Mad Machines Level-Editor" },
+              { src: "assets/media/game_sandbox.jpg", alt: "Mad Machines Sandbox-Modus" },
+              { src: "assets/media/game_instructions.jpg", alt: "Mad Machines Level-Anleitung" },
+            ],
+          },
+          {
+            id: "job-agent",
+            span: "bento-card--wide",
+            tag: "KI-Automatisierung • Externes Repo",
+            title: "Automatisierte Bewerbungs- & CV-Pipeline",
+            shortDesc:
+              "Lokal betriebene n8n-Automatisierung für Stellensuche, Profil-Matching, Human-in-the-Loop-Freigabe und Terminabgleich.",
+            longDesc:
+              "Persönliches Automatisierungsprojekt (Code liegt außerhalb dieses Website-Repositories): Kombiniert einen lokalen Docker-Stack (n8n, Crawl4AI, SearXNG) mit LLM-gestützter Entwurfserstellung, Freigabe-Workflow über Messenger, automatisiertem PDF-Versand sowie Kalender-Konfliktprüfung.",
+            tech: "n8n • Docker • Crawl4AI • LLM API • SMTP • Calendar Sync",
+            highlights: [
+              "Automatisierte Stellensuche und Profil-Abgleich in einem lokalen Docker-Stack",
+              "Human-in-the-Loop-Freigabe vor jedem Versand",
+              "Hinweis: Quellcode und Screenshots befinden sich in einem separaten privaten Projekt",
+            ],
+            placeholder: "Architektur- oder Workflow-Screenshot hier einfügen",
+            pdf: null,
+            videos: [],
+            images: [],
+          },
+          {
+            id: "polar-chess",
+            span: "bento-card--half",
+            tag: "Biosignale • Externes Repo",
+            title: "Polar H10 & DGT LiveChess Monitor",
+            shortDesc:
+              "Synchronisierte Erfassung von Polar-H10-EKG-/Herzfrequenzdaten und Plux-Biosignalen mit elektronischen Schachzügen.",
+            longDesc:
+              "Multimodales Python-Forschungsprojekt (Code liegt außerhalb dieses Website-Repositories) zur gleichzeitigen Aufzeichnung von Polar-H10-BLE-PMD-Datenströmen, Plux-Sensoren und DGT-LiveChess-Zügen inklusive Latenz-Kalibrierung und Timing-Analyse.",
+            tech: "Python • Polar H10 BLE PMD • Plux • DGT LiveChess",
+            highlights: [
+              "Echtzeit-Dekodierung physiologischer Datenströme (Polar H10 & Plux)",
+              "Synchronisation mit DGT-LiveChess-Zügen und Latenz-Analyse",
+              "Hinweis: Quellcode und Screenshots befinden sich in einem separaten Projekt",
+            ],
+            placeholder: "Monitor- oder Signal-Screenshot hier einfügen",
+            pdf: null,
+            videos: [],
+            images: [],
+          },
+          {
+            id: "shaghil-mokhak",
+            span: "bento-card--half",
+            tag: "Full-Stack Web • Externes Repo",
+            title: "Shaghil Mokhak — Quiz- & Scharade-Web-App",
+            shortDesc:
+              "Interaktive Flask-Webanwendung für Team-Quizrunden und Scharaden mit Admin-Dashboard und Medienverwaltung.",
+            longDesc:
+              "Full-Stack-Webanwendung auf Basis von Flask und SQLAlchemy (Code liegt außerhalb dieses Website-Repositories). Enthält Kategorien, Team-Spielmechaniken, Medienfragen, ein Admin-CMS sowie Datenbank-Export und -Import.",
+            tech: "Python • Flask • SQLAlchemy • JavaScript",
+            highlights: [
+              "Flask- und SQLAlchemy-Backend mit Admin-CMS und Datenbank-Backup/Import",
+              "Unterstützung für Text-, Bild-, Audio- und Videofragen",
+              "Hinweis: Quellcode und Screenshots befinden sich in einem separaten Projekt",
+            ],
+            placeholder: "Gameplay- oder Admin-Screenshot hier einfügen",
+            pdf: null,
+            videos: [],
+            images: [],
+          },
+        ],
+      },
+      skills: {
+        eyebrow: "Kompetenzen",
+        title: "Skills & Technologien",
+        lead: "Strukturiert nach Fachgebieten — ohne Prozentbalken.",
+        groups: [
+          { title: "Programmierung", items: ["Python", "Julia", "Java", "JavaScript", "Bash / Zsh"] },
+          { title: "KI & Medizinische Bildverarbeitung", items: ["PyTorch", "DICOM", "CT / MRT-Segmentierung", "Textannotation", "Prädiktive Risikomodelle"] },
+          { title: "Health-IT & Daten", items: ["HL7", "KIS-Schnittstellen", "SQL / H2", "Relationale & EAV-Modelle", "Datenschutz-Grundlagen"] },
+          { title: "Automatisierung & Web", items: ["n8n", "Docker", "Flask", "JavaFX", "REST APIs"] },
+          { title: "Engineering & Tools", items: ["Git", "Maven", "Jupyter", "Unit Testing", "Technische Dokumentation"] },
+          { title: "Sprachen", items: ["Deutsch (Verhandlungssicher)", "Englisch (Fließend)", "Arabisch (Muttersprache)"] },
+        ],
+      },
+      contact: {
+        eyebrow: "Kontakt",
+        title: "Lass uns sprechen.",
+        sub: "Offen für Aufgaben in Medizinischer Informatik, KI-Engineering, medizinischer Bildverarbeitung und Softwareentwicklung.",
+        emailBtn: "E-Mail schreiben",
+        copyBtn: "waheedshurbaji@icloud.com kopieren",
+        copied: "E-Mail-Adresse kopiert",
+        location: "Lübeck, Schleswig-Holstein, Deutschland",
+      },
+    },
+
+    en: {
+      skip: "Skip to content",
+      nav: {
+        about: "About",
+        featured: "Featured",
+        experience: "Experience",
+        projects: "Projects",
+        skills: "Skills",
+        contact: "Contact",
+      },
+      hero: {
+        eyebrow: "Lübeck, Germany • Medical Informatics",
+        title: "Waheed Abdulbaki Shurbaji",
+        subtitle: "Medical Informatics, clinical AI pipelines, and medical imaging.",
+        ctaProjects: "View projects",
+        ctaContact: "Contact me",
+      },
+      about: {
+        eyebrow: "About",
+        statement:
+          "I am a B.Sc. Medical Informatics student at the University of Lübeck. As a Research Assistant (working student) at the Department of Psychiatry, UKSH Lübeck, I work on large-scale text annotation, AI pipelines for predictive healthcare models, and risk-prevention research. Previously, I worked as a working student at Baader on medical imaging and automation — alongside self-employed IT consulting.",
+        meta: {
+          studyLabel: "Education",
+          studyValue: "B.Sc. Medical Informatics, University of Lübeck",
+          researchLabel: "Research",
+          researchValue: "Department of Psychiatry, UKSH Lübeck",
+          locationLabel: "Location",
+          locationValue: "Lübeck, Germany",
+        },
+      },
+      featured: {
+        eyebrow: "Featured Project",
+        title: "Brain Tumor Segmentation from MRI Scans",
+        lead: "Two-stage classical image processing pipeline on multimodal BraTS 2020 MRI scans (FLAIR & T1ce) — from intensity normalization to Dice evaluation.",
+        cta: "Open full documentation & demos",
+        steps: [
+          {
+            num: "01",
+            title: "Preprocessing & Edema Segmentation (FLAIR)",
+            text: "1st–99th percentile clipping and Min-Max normalization to [0, 255]. Seed extraction (253–255), region growing, morphological operations (opening, closing, fill-hole, erosion), and largest connected component extraction.",
+            mediaType: "image",
+            src: "assets/media/tumor_thumbnail.jpg",
+            alt: "MRI brain tumor segmentation overview",
+          },
+          {
+            num: "02",
+            title: "Tumor Core Extraction Inside Edema (T1ce)",
+            text: "Maps the FLAIR edema mask onto T1ce scans to crop the region of interest, followed by two-pass tumor segmentation, postprocessing, and fusion of the resulting masks.",
+            mediaType: "video",
+            src: "assets/media/tumor_demo1.mp4",
+            poster: "assets/media/tumor_demo1_poster.jpg",
+            alt: "MRI tumor segmentation demo 1",
+          },
+          {
+            num: "03",
+            title: "Quantitative Evaluation (Dice Coefficient)",
+            text: "Evaluated separately per label against BraTS 2020 ground truth: tumor core reaches 0.8–0.9 Dice, while diffuse edema boundaries remain harder (< 0.5), highlighting the sensitivity of seed-based classical methods.",
+            mediaType: "video",
+            src: "assets/media/tumor_demo2.mp4",
+            poster: "assets/media/tumor_demo2_poster.jpg",
+            alt: "MRI tumor segmentation demo 2",
+          },
+        ],
+      },
+      experience: {
+        eyebrow: "Career",
+        title: "Experience",
+        lead: "Clinical research, medical imaging & automation, and IT consulting.",
+        items: [
+          {
+            role: "Research Assistant (Working Student)",
+            org: "Department of Psychiatry, UKSH Lübeck",
+            period: "05/2026 – 09/2026",
+            bullets: [
+              "Large-scale text annotation of clinical datasets.",
+              "Building AI pipelines for predictive healthcare models.",
+              "Risk-prevention research and data-driven early detection.",
+            ],
+          },
+          {
+            role: "Working Student — Medical Imaging & Automation",
+            org: "Baader, Lübeck",
+            period: "05/2023 – 04/2025",
+            bullets: [
+              "Processing and quality assurance of large image datasets for vision algorithms.",
+              "Developing and optimizing automation pipelines.",
+              "Collaborating on R&D projects in medical and industrial image processing.",
+            ],
+          },
+          {
+            role: "Self-Employed IT Consultant",
+            org: "PC Hardware & Systems Consulting (Self-Employed)",
+            period: "2012 – Present",
+            bullets: [
+              "Consulting, assembly, and maintenance of custom desktop systems (macOS & Windows).",
+              "Troubleshooting, cooling setups, and practical system optimization.",
+            ],
+          },
+        ],
+      },
+      projects: {
+        eyebrow: "Selected Work",
+        title: "Projects",
+        lead: "Select any card to inspect verified details, documentation, and media.",
+        openLabel: "View details",
+        highlightsTitle: "Verified Highlights",
+        mediaTitle: "Media & Documentation",
+        pdfLabel: "Open PDF documentation",
+        placeholderTag: "PLACEHOLDER",
+        items: [
+          {
+            id: "tumor",
+            span: "bento-card--wide",
+            tag: "Medical Imaging • BraTS 2020",
+            title: "Brain Tumor Segmentation from MRI Scans",
+            shortDesc:
+              "Two-stage classical segmentation pipeline for edema (FLAIR) and tumor core (T1ce) using region growing, morphology, and Dice evaluation.",
+            longDesc:
+              "University of Lübeck Medical Image Processing group project (Group C). Standardizes MRI intensities via 1st–99th percentile clipping and Min-Max normalization, isolates hyperintense edema in FLAIR via seed extraction, region growing, and morphological operators, crops the ROI on T1ce, and fuses two tumor segmentation passes. Evaluated on BraTS 2020 cases with Dice coefficient (0.8–0.9 on tumor core).",
+            tech: "FLAIR / T1ce MRI • Region Growing • Morphology • BraTS 2020 • Dice Score",
+            highlights: [
+              "1st–99th percentile clipping and Min-Max normalization to [0, 255]",
+              "FLAIR edema isolation (seeds 253–255, region growing, opening/closing/fill-hole/erosion)",
+              "T1ce tumor core extraction with fusion; 0.8–0.9 tumor Dice score on BraTS 2020",
+            ],
+            cover: "assets/media/tumor_thumbnail.jpg",
+            pdf: "MedizinischeBildverarbeitung_GruppeC.pdf",
+            videos: [
+              { src: "assets/media/tumor_demo1.mp4", poster: "assets/media/tumor_demo1_poster.jpg", label: "Segmentation Demo 1" },
+              { src: "assets/media/tumor_demo2.mp4", poster: "assets/media/tumor_demo2_poster.jpg", label: "Segmentation Demo 2" },
+            ],
+            images: [],
+          },
+          {
+            id: "kis",
+            span: "bento-card--narrow",
+            tag: "Health-IT • JavaFX • HL7",
+            title: "Hospital Information System (KIS) & HL7",
+            shortDesc:
+              "JavaFX 17+ MVC desktop application for patient admission, case management, ward overview, and HL7 messaging.",
+            longDesc:
+              "Documented KIS desktop application featuring role-based login and session tracking (AppSession), patient admission with auto-complete search, multi-insurance validation (enforcing exactly 100% coverage allocation), ward and surgery overview, and a configurable HL7 interface (IP/port, default localhost:39069) with sent-message history. Uses H2 SQL persistence and SLF4J logging.",
+            tech: "JavaFX 17+ • MVC & DI • Maven • H2 SQL • SLF4J • HL7",
+            highlights: [
+              "Role-based login, AppSession auditing, and fixed workstation layout (1030×600)",
+              "Patient & case admission with 100% insurance allocation validation and ward overview",
+              "HL7 communication interface with configurable destination port and message history log",
+            ],
+            placeholder: "Insert KIS desktop interface (JavaFX) screenshot here",
+            pdf: "KIS Documentation.pdf",
+            videos: [],
+            images: [],
+          },
+          {
+            id: "mad-machines",
+            span: "bento-card--narrow",
+            tag: "Software Engineering • JavaFX",
+            title: "Mad Machines — 2D Physics Puzzle Game",
+            shortDesc:
+              "2D physics-based puzzle game (Java 11+, JavaFX, Maven) with edit and simulation modes built to evaluate physical reasoning.",
+            longDesc:
+              "Developed in a 4-person software engineering team (Release II – 25.06.2025) and inspired by Crazy Machines, designed to evaluate physical reasoning in humans and AI agents. Features drag-and-drop editing, 2D physics simulation, RestrictedZone enforcement, sandbox mode, level editor, and interactive objects including chains, conveyor belts, gears, launchers, and paddle wheels.",
+            tech: "Java 11+ • JavaFX • Maven • 2D Physics • Level Editor",
+            highlights: [
+              "Edit mode (drag & drop), simulation mode, sandbox, and level editor",
+              "Physics objects: Ball, Plank, Domino, Chain, ConveyorBelt, Gear, Launcher, PaddleWheel",
+              "RestrictedZone validation and reproducible launch via mvn clean javafx:run",
+            ],
+            cover: "assets/media/game_screenshot_1.jpg",
+            pdf: "GameEngine_Manual.pdf",
+            videos: [],
+            images: [
+              { src: "game_main_menu.png", alt: "Mad Machines main menu" },
+              { src: "game_level_editor.png", alt: "Mad Machines level editor" },
+              { src: "assets/media/game_sandbox.jpg", alt: "Mad Machines sandbox mode" },
+              { src: "assets/media/game_instructions.jpg", alt: "Mad Machines level instructions" },
+            ],
+          },
+          {
+            id: "job-agent",
+            span: "bento-card--wide",
+            tag: "AI Automation • External Repo",
+            title: "Automated Job Application & CV Pipeline",
+            shortDesc:
+              "Self-hosted n8n automation for job discovery, profile matching, human-in-the-loop approval, and interview scheduling.",
+            longDesc:
+              "Personal automation project (source code lives outside this website repository): combines a local Docker stack (n8n, Crawl4AI, SearXNG) with LLM-assisted drafting, messenger approval before sending, automated PDF email dispatch, and calendar conflict checking.",
+            tech: "n8n • Docker • Crawl4AI • LLM API • SMTP • Calendar Sync",
+            highlights: [
+              "Automated job discovery and profile scoring on a local Docker stack",
+              "Human-in-the-loop approval step before dispatching any application",
+              "Note: Source code and screenshots live in a separate private project",
+            ],
+            placeholder: "Insert workflow architecture or UI screenshot here",
+            pdf: null,
+            videos: [],
+            images: [],
+          },
+          {
+            id: "polar-chess",
+            span: "bento-card--half",
+            tag: "Biosignals • External Repo",
+            title: "Polar H10 & DGT LiveChess Monitor",
+            shortDesc:
+              "Synchronized recording of Polar H10 ECG/heart-rate streams and Plux biosignals alongside electronic chess moves.",
+            longDesc:
+              "Multimodal Python research project (source code lives outside this website repository) capturing Polar H10 BLE PMD physiological streams, Plux sensors, and DGT LiveChess board moves with latency calibration and timing analysis.",
+            tech: "Python • Polar H10 BLE PMD • Plux • DGT LiveChess",
+            highlights: [
+              "Real-time physiological stream decoding (Polar H10 & Plux)",
+              "Synchronized DGT LiveChess move tracking with latency calibration",
+              "Note: Source code and screenshots live in a separate project",
+            ],
+            placeholder: "Insert monitor or signal analysis screenshot here",
+            pdf: null,
+            videos: [],
+            images: [],
+          },
+          {
+            id: "shaghil-mokhak",
+            span: "bento-card--half",
+            tag: "Full-Stack Web • External Repo",
+            title: "Shaghil Mokhak — Trivia & Charades Web App",
+            shortDesc:
+              "Interactive Flask web application for team trivia and charades featuring an admin dashboard and media management.",
+            longDesc:
+              "Full-stack web application built with Flask and SQLAlchemy (source code lives outside this website repository). Supports categorized team trivia, media questions, an admin CMS, and database export/import.",
+            tech: "Python • Flask • SQLAlchemy • JavaScript",
+            highlights: [
+              "Flask + SQLAlchemy backend with admin CMS and database backup/import",
+              "Supports text, image, audio, and video questions",
+              "Note: Source code and screenshots live in a separate project",
+            ],
+            placeholder: "Insert gameplay or admin dashboard screenshot here",
+            pdf: null,
+            videos: [],
+            images: [],
+          },
+        ],
+      },
+      skills: {
+        eyebrow: "Capabilities",
+        title: "Skills & Technologies",
+        lead: "Grouped by domain — no percentage bars.",
+        groups: [
+          { title: "Programming", items: ["Python", "Julia", "Java", "JavaScript", "Bash / Zsh"] },
+          { title: "AI & Medical Imaging", items: ["PyTorch", "DICOM", "CT / MRI Segmentation", "Text Annotation", "Predictive Risk Models"] },
+          { title: "Health-IT & Data", items: ["HL7", "HIS / KIS Interfaces", "SQL / H2", "Relational & EAV Modeling", "Data Privacy Basics"] },
+          { title: "Automation & Web", items: ["n8n", "Docker", "Flask", "JavaFX", "REST APIs"] },
+          { title: "Engineering & Tools", items: ["Git", "Maven", "Jupyter", "Unit Testing", "Technical Documentation"] },
+          { title: "Languages", items: ["German (Fluent)", "English (Fluent)", "Arabic (Native)"] },
+        ],
+      },
+      contact: {
+        eyebrow: "Contact",
+        title: "Let’s talk.",
+        sub: "Open to opportunities in Medical Informatics, AI engineering, medical imaging, and software development.",
+        emailBtn: "Send an email",
+        copyBtn: "Copy waheedshurbaji@icloud.com",
+        copied: "Email address copied",
+        location: "Lübeck, Schleswig-Holstein, Germany",
+      },
+    },
+  };
+
+  let currentLang = localStorage.getItem("lang") === "en" ? "en" : "de";
+  let revealObserver = null;
+  let videoObserver = null;
+  let gsapMatchMedia = null;
+  let lastFocusedEl = null;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ========================================================================
+     RENDERING
+     ======================================================================== */
+  function getByPath(obj, path) {
+    return path.split(".").reduce((acc, part) => (acc ? acc[part] : ""), obj);
+  }
+
+  function renderAll(isLangSwitch = false) {
+    const t = CONTENT[currentLang];
+    document.documentElement.lang = currentLang;
+
+    // Update static data-i18n elements
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const value = getByPath(t, el.getAttribute("data-i18n"));
+      if (typeof value === "string") el.textContent = value;
+    });
+
+    // Update language buttons
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
+    });
+
+    renderAboutWords(t.about.statement);
+    renderFeaturedSteps(t.featured.steps);
+    renderExperience(t.experience.items);
+    renderProjects(t.projects);
+    renderSkills(t.skills.groups);
+
+    setupRevealObserver(isLangSwitch);
+    setupLazyVideos();
+    setupPinnedFeatured();
+    updateAboutWordReveal();
+  }
+
+  function renderAboutWords(statement) {
+    const container = document.getElementById("aboutStatement");
+    if (!container) return;
+    const words = statement.split(/\s+/);
+    const reduced = prefersReducedMotion();
+    container.innerHTML = words
+      .map((w) => `<span class="about-word${reduced ? " is-lit" : ""}">${escapeHtml(w)}</span>`)
+      .join(" ");
+  }
+
+  function renderFeaturedSteps(steps) {
+    const container = document.getElementById("featuredSteps");
+    if (!container) return;
+    container.innerHTML = steps
+      .map((step, idx) => {
+        const mobileMedia =
+          step.mediaType === "video"
+            ? `<div class="featured-step-media-mobile">
+                 <video class="lazy-video" muted playsinline controls preload="none" poster="${step.poster}" data-src="${step.src}" aria-label="${escapeHtml(step.alt)}"></video>
+               </div>`
+            : `<div class="featured-step-media-mobile">
+                 <img src="${step.src}" alt="${escapeHtml(step.alt)}" loading="lazy">
+               </div>`;
+
+        return `
+          <article class="featured-step${idx === 0 ? " is-active" : ""}" data-step="${idx}">
+            <span class="featured-step-num">${step.num}</span>
+            <h3>${escapeHtml(step.title)}</h3>
+            <p>${escapeHtml(step.text)}</p>
+            ${mobileMedia}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderExperience(items) {
+    const list = document.getElementById("experienceList");
+    if (!list) return;
+    list.innerHTML = items
+      .map(
+        (item, idx) => `
+        <li class="timeline-item reveal stagger-${(idx % 3) + 1}">
+          <div class="timeline-header">
+            <h3 class="timeline-role">${escapeHtml(item.role)}</h3>
+            <span class="timeline-period">${escapeHtml(item.period)}</span>
+          </div>
+          <div class="timeline-org">${escapeHtml(item.org)}</div>
+          <ul class="timeline-bullets">
+            ${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+          </ul>
+        </li>
+      `
+      )
+      .join("");
+  }
+
+  function renderProjects(projectsData) {
+    const grid = document.getElementById("projectsGrid");
+    if (!grid) return;
+    grid.innerHTML = projectsData.items
+      .map((proj, idx) => {
+        const mediaHtml = proj.cover
+          ? `<div class="bento-media">
+               <img src="${proj.cover}" alt="${escapeHtml(proj.title)}" loading="lazy">
+             </div>`
+          : `<div class="bento-media">
+               <div class="placeholder-box">
+                 <span class="placeholder-tag">${escapeHtml(projectsData.placeholderTag)}</span>
+                 <span class="placeholder-caption">${escapeHtml(proj.placeholder || "")}</span>
+               </div>
+             </div>`;
+
+        return `
+          <button type="button" class="bento-card ${proj.span} reveal stagger-${(idx % 3) + 1}" data-project-id="${proj.id}">
+            <div>
+              ${mediaHtml}
+              <span class="bento-tag">${escapeHtml(proj.tag)}</span>
+              <h3 class="bento-title">${escapeHtml(proj.title)}</h3>
+              <p class="bento-desc">${escapeHtml(proj.shortDesc)}</p>
+            </div>
+            <div class="bento-foot">
+              <span>${escapeHtml(projectsData.openLabel)}</span>
+              <span class="bento-arrow" aria-hidden="true">&#8594;</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-project-id]").forEach((btn) => {
+      btn.addEventListener("click", () => openProjectModal(btn.dataset.projectId));
+    });
+  }
+
+  function renderSkills(groups) {
+    const grid = document.getElementById("skillsGrid");
+    if (!grid) return;
+    grid.innerHTML = groups
+      .map(
+        (group, idx) => `
+        <div class="skill-group reveal stagger-${(idx % 3) + 1}">
+          <h3>${escapeHtml(group.title)}</h3>
+          <ul class="skill-list">
+            ${group.items.map((item) => `<li class="skill-pill">${escapeHtml(item)}</li>`).join("")}
+          </ul>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  /* ========================================================================
+     MODALS
+     ======================================================================== */
+  function openProjectModal(projectId) {
+    const t = CONTENT[currentLang].projects;
+    const proj = t.items.find((p) => p.id === projectId);
+    if (!proj) return;
+
+    lastFocusedEl = document.activeElement;
+    const modal = document.getElementById("projectModal");
+    const body = document.getElementById("modalBody");
+
+    const pdfHtml = proj.pdf
+      ? `<a class="btn btn--coral modal-pdf-link" href="${encodeURI(proj.pdf)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.pdfLabel)} &#8599;</a>`
+      : "";
+
+    const videosHtml = (proj.videos || [])
+      .map(
+        (v) => `
+        <div class="modal-media-item">
+          <video muted playsinline controls preload="none" poster="${v.poster}" aria-label="${escapeHtml(v.label)}">
+            <source src="${v.src}" type="video/mp4">
+          </video>
+        </div>
+      `
+      )
+      .join("");
+
+    const imagesHtml = (proj.images || [])
+      .map(
+        (img) => `
+        <div class="modal-media-item">
+          <img src="${img.src}" alt="${escapeHtml(img.alt)}" loading="lazy">
+        </div>
+      `
+      )
+      .join("");
+
+    const hasMedia = Boolean(pdfHtml || videosHtml || imagesHtml);
+
+    body.innerHTML = `
+      <div class="modal-tech">${escapeHtml(proj.tech)}</div>
+      <h3 class="modal-title" id="modalTitle">${escapeHtml(proj.title)}</h3>
+      <p class="modal-desc">${escapeHtml(proj.longDesc)}</p>
+
+      <div class="modal-highlights">
+        <h4>${escapeHtml(t.highlightsTitle)}</h4>
+        <ul>
+          ${proj.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+        </ul>
+      </div>
+
+      ${
+        hasMedia
+          ? `<div class="modal-media-stack">
+               <div>${pdfHtml}</div>
+               ${videosHtml ? `<div class="modal-media-grid">${videosHtml}</div>` : ""}
+               ${imagesHtml ? `<div class="modal-media-grid">${imagesHtml}</div>` : ""}
+             </div>`
+          : ""
+      }
+    `;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modalClose").focus();
+  }
+
+  function closeProjectModal() {
+    const modal = document.getElementById("projectModal");
+    if (!modal.classList.contains("is-open")) return;
+    modal.querySelectorAll("video").forEach((v) => v.pause());
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  /* ========================================================================
+     INTERSECTION OBSERVER — REVEALS & LAZY VIDEOS
+     ======================================================================== */
+  function setupRevealObserver(immediate = false) {
+    if (revealObserver) revealObserver.disconnect();
+    const els = document.querySelectorAll(".reveal");
+
+    if (immediate || prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const vh = window.innerHeight || 800;
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+    );
+
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.95) {
+        el.classList.add("is-visible");
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  function loadVideoSource(video) {
+    if (!video || video.dataset.loaded === "true") return;
+    const src = video.dataset.src;
+    if (!src) return;
+    const source = document.createElement("source");
+    source.src = src;
+    source.type = "video/mp4";
+    video.appendChild(source);
+    video.dataset.loaded = "true";
+    video.load();
+  }
+
+  function setupLazyVideos() {
+    if (videoObserver) videoObserver.disconnect();
+    const videos = document.querySelectorAll("video.lazy-video");
+    if (!("IntersectionObserver" in window)) {
+      videos.forEach(loadVideoSource);
+      return;
+    }
+    videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            loadVideoSource(entry.target);
+            videoObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "200px 0px" }
+    );
+    videos.forEach((v) => videoObserver.observe(v));
+  }
+
+  /* ========================================================================
+     SCROLL-DRIVEN EFFECTS (Hero visual + Word-by-word About)
+     ======================================================================== */
+  let scrollTicking = false;
+
+  function updateHeroOnScroll() {
+    const heroVisual = document.getElementById("heroVisual");
+    if (!heroVisual || prefersReducedMotion()) return;
+    const y = window.scrollY;
+    const progress = Math.min(1, Math.max(0, y / 520));
+    const scale = 1 - progress * 0.08;
+    const opacity = 1 - progress * 0.55;
+    heroVisual.style.transform = `scale(${scale.toFixed(3)})`;
+    heroVisual.style.opacity = opacity.toFixed(3);
+  }
+
+  function updateAboutWordReveal() {
+    const section = document.getElementById("about");
+    if (!section) return;
+    const words = section.querySelectorAll(".about-word");
+    if (!words.length) return;
+
+    if (prefersReducedMotion()) {
+      words.forEach((w) => w.classList.add("is-lit"));
+      return;
+    }
+
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const start = vh * 0.85;
+    const end = vh * 0.2;
+    const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height * 0.35)));
+    const litCount = Math.ceil(progress * words.length);
+
+    words.forEach((w, idx) => {
+      w.classList.toggle("is-lit", idx < litCount);
+    });
+  }
+
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      updateHeroOnScroll();
+      updateAboutWordReveal();
+      scrollTicking = false;
+    });
+  }
+
+  /* ========================================================================
+     GSAP SCROLLTRIGGER — PINNED FEATURED SECTION (Desktop + No Reduced Motion)
+     ======================================================================== */
+  function setActiveFeaturedSlide(index) {
+    const slides = document.querySelectorAll(".featured-slide");
+    const steps = document.querySelectorAll(".featured-step");
+
+    slides.forEach((slide, i) => {
+      const active = i === index;
+      slide.classList.toggle("is-active", active);
+      const video = slide.querySelector("video");
+      if (video) {
+        if (active) {
+          loadVideoSource(video);
+        } else {
+          video.pause();
+        }
+      }
+    });
+
+    steps.forEach((step, i) => {
+      step.classList.toggle("is-active", i === index);
+    });
+  }
+
+  function setupPinnedFeatured() {
+    const section = document.getElementById("featured");
+    if (!section) return;
+
+    if (gsapMatchMedia) {
+      gsapMatchMedia.revert();
+      gsapMatchMedia = null;
+    }
+    section.classList.remove("is-pinned");
+
+    if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
+      return;
+    }
+
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    gsapMatchMedia = window.gsap.matchMedia();
+
+    gsapMatchMedia.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+      section.classList.add("is-pinned");
+      let activeIdx = 0;
+      setActiveFeaturedSlide(0);
+
+      const trigger = window.ScrollTrigger.create({
+        trigger: section,
+        start: "top top+=56",
+        end: "+=1400",
+        pin: true,
+        pinSpacing: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate(self) {
+          const idx = Math.min(2, Math.floor(self.progress * 3));
+          if (idx !== activeIdx) {
+            activeIdx = idx;
+            setActiveFeaturedSlide(idx);
+          }
+        },
+      });
+
+      window.ScrollTrigger.refresh();
+
+      return () => {
+        trigger.kill();
+        section.classList.remove("is-pinned");
+      };
+    });
+  }
+
+  /* ========================================================================
+     UTILITIES & EVENT BINDINGS
+     ======================================================================== */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("is-visible");
+    clearTimeout(window._toastTimeout);
+    window._toastTimeout = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2400);
+  }
+
+  function initEvents() {
+    // Language switcher
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        if (lang && lang !== currentLang) {
+          currentLang = lang;
+          localStorage.setItem("lang", lang);
+          renderAll(true);
+        }
+      });
+    });
+
+    // Mobile full-screen menu
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    function setMenuOpen(open) {
+      mobileMenu.classList.toggle("is-open", open);
+      mobileMenu.setAttribute("aria-hidden", String(!open));
+      menuToggle.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(!mobileMenu.classList.contains("is-open"));
+    });
+    mobileMenu.querySelectorAll("[data-mobile-link]").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    // Featured CTA opens Tumor Segmentation project modal
+    document.getElementById("openFeaturedBtn").addEventListener("click", () => {
+      openProjectModal("tumor");
+    });
+
+    // Copy email button
+    document.getElementById("copyEmailBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText("waheedshurbaji@icloud.com").then(() => {
+        showToast(CONTENT[currentLang].contact.copied);
+      });
+    });
+
+    // Modal close handlers
+    document.getElementById("modalClose").addEventListener("click", closeProjectModal);
+    document.getElementById("projectModal").addEventListener("click", (e) => {
+      if (e.target.id === "projectModal") closeProjectModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProjectModal();
+        setMenuOpen(false);
+      }
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      }, 150);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initEvents();
+    renderAll();
+  });
+})();
