@@ -1331,11 +1331,17 @@ button {
   color: var(--color-slate);
 }
 
+.modal-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
 .modal-pdf-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 8px;
 }
 
 /* Toast Notification */

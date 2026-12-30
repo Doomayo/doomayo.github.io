@@ -125,7 +125,7 @@
           {
             id: "polar-chess",
             span: "bento-card--wide",
-            tag: "Translationale Psychiatrie • Biosignale • macOS",
+            tag: "Translationale Psychiatrie • Biosignale • 2 Presseartikel",
             title: "Chess Meets Science — Multimodale Schach-Biometrie-Plattform",
             shortDesc:
               "Echtzeit-FastAPI- & macOS-Plattform zur Synchronisation von 4 Polar-H10-EKG-/HRV-Sensoren, 4-Kanal-PLUX-EDA und 2 elektronischen DGT-Schachbrettern.",
@@ -136,9 +136,22 @@
               "Paralleles 4-Spieler-Streaming: Polar H10 (130 Hz EKG, 200 Hz ACC, HR/RR/HRV) + 4-Kanal-PLUX-EDA (50 Hz) auf time.monotonic_ns() (~2–3,5 ms Taktstabilität)",
               "Nativer Direct-USB-Binärtreiber für DGT-Bretter & Uhren (0x86/0x8E/0x8D) mit Trennung von kognitiver Denkzeit und physischer Hand-Transit-Zeit",
               "Standalone-macOS-Cocoa-App (.app/.dmg) mit LAN-Live-Dashboard, 60-s-Signaltest und zugsynchronisierten CSV-/PGN-Exporten (6,33 % Ø CPU im 15-Min.-Volllasttest)",
+              "Dokumentiert in den Berichten des Lübecker Schachvereins (Generalprobe & erstes Studienturnier)",
             ],
             cover: "assets/media/chess_dashboard_live.jpg",
             pdf: null,
+            links: [
+              {
+                label: "LSV-Artikel: Teil II — Generalprobe",
+                url: "https://lsv1873.de/2026/11/18/schach-trifft-wissenschaft-teil-ii-generalprobe/",
+                primary: true,
+              },
+              {
+                label: "LSV-Artikel: Teil III — Erstes Turnier der Uni-Studie",
+                url: "https://lsv1873.de/2026/12/21/schach-trifft-wissenschaft-teil-iii-erstes-turnier-der-uni-studie/",
+                primary: false,
+              },
+            ],
             videos: [],
             images: [
               {
@@ -403,7 +416,7 @@
           {
             id: "polar-chess",
             span: "bento-card--wide",
-            tag: "Translational Psychiatry • Biosignals • macOS",
+            tag: "Translational Psychiatry • Biosignals • 2 Press Articles",
             title: "Chess Meets Science — Multimodal Chess Biometrics Platform",
             shortDesc:
               "Real-time FastAPI & macOS platform synchronizing 4 Polar H10 ECG/HRV straps, 4-channel PLUX EDA, and 2 DGT Electronic Chessboards for cognitive stress research.",
@@ -414,9 +427,22 @@
               "Concurrent 4-player biometric streaming: Polar H10 (130 Hz ECG, 200 Hz ACC, HR/RR/HRV) + 4-channel PLUX 50 Hz EDA aligned on time.monotonic_ns() (~2–3.5 ms clock stability)",
               "Native Direct USB binary DGT E-Board & Clock driver (0x86/0x8E/0x8D) separating cognitive deliberation time from physical piece-transit delay",
               "Packaged as a standalone macOS Cocoa .app/.dmg with LAN live dashboard, 60 s pre-session signal check, and move-locked CSV/PGN exports (6.33% avg CPU in 15-min full-load test)",
+              "Featured in Lübecker Schachverein reports (Dress Rehearsal & First University Study Tournament)",
             ],
             cover: "assets/media/chess_dashboard_live.jpg",
             pdf: null,
+            links: [
+              {
+                label: "LSV Article: Part II — Dress Rehearsal",
+                url: "https://lsv1873.de/2026/11/18/schach-trifft-wissenschaft-teil-ii-generalprobe/",
+                primary: true,
+              },
+              {
+                label: "LSV Article: Part III — First University Study Tournament",
+                url: "https://lsv1873.de/2026/12/21/schach-trifft-wissenschaft-teil-iii-erstes-turnier-der-uni-studie/",
+                primary: false,
+              },
+            ],
             videos: [],
             images: [
               {
@@ -745,6 +771,18 @@
       ? `<a class="btn btn--coral modal-pdf-link" href="${encodeURI(proj.pdf)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.pdfLabel)} &#8599;</a>`
       : "";
 
+    const extLinksHtml = (proj.links || [])
+      .map(
+        (lnk) =>
+          `<a class="btn ${lnk.primary ? "btn--coral" : "btn--outline-light"} modal-pdf-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)} &#8599;</a>`
+      )
+      .join("");
+
+    const actionLinksHtml =
+      pdfHtml || extLinksHtml
+        ? `<div class="modal-links-row">${pdfHtml}${extLinksHtml}</div>`
+        : "";
+
     const videosHtml = (proj.videos || [])
       .map(
         (v) => `
@@ -768,7 +806,7 @@
       )
       .join("");
 
-    const hasMedia = Boolean(pdfHtml || videosHtml || imagesHtml);
+    const hasMedia = Boolean(actionLinksHtml || videosHtml || imagesHtml);
 
     body.innerHTML = `
       <div class="modal-tech">${escapeHtml(proj.tech)}</div>
@@ -785,7 +823,7 @@
       ${
         hasMedia
           ? `<div class="modal-media-stack">
-               <div>${pdfHtml}</div>
+               ${actionLinksHtml}
                ${videosHtml ? `<div class="modal-media-grid">${videosHtml}</div>` : ""}
                ${imagesHtml ? `<div class="modal-media-grid">${imagesHtml}</div>` : ""}
              </div>`
