@@ -1143,27 +1143,9 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 16px;
-}
-
-.footer-legal {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.footer-legal a {
-  color: var(--color-charcoal);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--color-light-grey);
-  transition: text-decoration-color var(--dur-fast) var(--ease);
-}
-
-.footer-legal a:hover {
-  text-decoration-color: var(--color-coral);
 }
 
 /* ==========================================================================
@@ -1386,69 +1368,6 @@ button {
 .stagger-2 { transition-delay: 160ms; }
 .stagger-3 { transition-delay: 240ms; }
 .stagger-4 { transition-delay: 320ms; }
-
-/* ==========================================================================
-   Legal Pages (Impressum & Datenschutz)
-   ========================================================================== */
-.legal-page {
-  background: var(--color-off-white);
-  color: var(--color-charcoal);
-}
-
-.legal-main {
-  padding: 104px 0 88px;
-}
-
-.legal-card {
-  background: var(--surface-light-card);
-  border: 1px solid var(--color-light-grey);
-  border-radius: var(--radius-card);
-  padding: clamp(28px, 5vw, 56px);
-  box-shadow: var(--shadow-soft);
-}
-
-.legal-card h1 {
-  margin: 0 0 12px;
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.legal-card h2 {
-  margin: 36px 0 12px;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-}
-
-.legal-card p,
-.legal-card li {
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--color-slate);
-}
-
-.legal-placeholder {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 8px;
-  background: var(--color-off-white);
-  border: 1.5px dashed var(--color-charcoal);
-  color: var(--color-charcoal);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.legal-notice {
-  margin: 24px 0 32px;
-  padding: 18px 22px;
-  border-radius: 16px;
-  background: var(--color-off-white);
-  border-left: 4px solid var(--color-coral);
-  color: var(--color-charcoal);
-  font-size: 15px;
-}
 
 /* ==========================================================================
    Reduced Motion Accessibility
