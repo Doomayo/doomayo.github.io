@@ -7,7 +7,7 @@ A vibrant, responsive, bilingual (DE / EN) personal portfolio showcasing Medical
 - **Interactive Animations**: Scroll-progress gradient bar, `IntersectionObserver` scroll-reveal choreography, cursor-tracking spotlight glow with subtle 3D card tilt, animated conic-gradient avatar ring, and a mouse-reactive constellation canvas.
 - **Bilingual Support (DE / EN)**: Seamless switching between German and English across all sections, modals, and filters.
 - **Filterable Project Showcase**: 6 featured projects with category filtering (`All`, `AI & Automation`, `Medical & Health-IT`, `Software & Games`), detailed project modals, embedded PDF documentation, demo video playback, and an image lightbox.
-- **Updated Profile**: Includes Education, Experience (UKSH, Hotel Kaiserhof Lübeck, BAADER, PC-Service), expanded Tech Stack, and recent projects (Autonomous n8n AI Job Agent, Polar H10 & DGT LiveChess Biometric Monitor, Shaghil Mokhak Trivia & Charades App).
+- **Updated Profile**: Includes Education, Experience (UKSH, Hotel Kaiserhof Lübeck, BAADER, and PC building hobby), expanded Tech Stack, and recent projects (Autonomous n8n AI Job Agent, Polar H10 & DGT LiveChess Biometric Monitor, Shaghil Mokhak Trivia & Charades App).
 
 ## Tech Stack
 - **HTML5** & **Tailwind CSS** (CDN, zero build step)
