@@ -160,10 +160,10 @@
               "Patienten- & Fallaufnahme mit Kostenträger-100%-Validierung und Stationsübersicht",
               "HL7-Kommunikationsschnittstelle mit konfigurierbarem Ziel-Port und Nachrichten-Log",
             ],
-            placeholder: "Screenshot der KIS-Oberfläche (JavaFX) hier einfügen",
+            cover: "assets/media/mirth_connect_cover.png",
             pdf: "KIS Documentation.pdf",
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/mirth_connect_cover.png", alt: "Mirth Connect / HL7 KIS Interoperability" }],
           },
           {
             id: "mad-machines",
@@ -205,10 +205,10 @@
               "Human-in-the-Loop-Freigabe vor jedem Versand",
               "Hinweis: Quellcode und Screenshots befinden sich in einem separaten privaten Projekt",
             ],
-            placeholder: "Architektur- oder Workflow-Screenshot hier einfügen",
+            cover: "assets/media/job_pipeline_cover.jpg",
             pdf: null,
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/job_pipeline_cover.jpg", alt: "Automatisierte Bewerbungs- & CV-Pipeline Workflow" }],
           },
           {
             id: "polar-chess",
@@ -225,10 +225,10 @@
               "Synchronisation mit DGT-LiveChess-Zügen und Latenz-Analyse",
               "Hinweis: Quellcode und Screenshots befinden sich in einem separaten Projekt",
             ],
-            placeholder: "Monitor- oder Signal-Screenshot hier einfügen",
+            cover: "assets/media/polar_chess_cover.jpg",
             pdf: null,
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/polar_chess_cover.jpg", alt: "Polar H10 & DGT LiveChess Biometrie-Monitor" }],
           },
           {
             id: "shaghil-mokhak",
@@ -245,10 +245,10 @@
               "Unterstützung für Text-, Bild-, Audio- und Videofragen",
               "Hinweis: Quellcode und Screenshots befinden sich in einem separaten Projekt",
             ],
-            placeholder: "Gameplay- oder Admin-Screenshot hier einfügen",
+            cover: "assets/media/shaghil_mokhak_cover.jpg",
             pdf: null,
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/shaghil_mokhak_cover.jpg", alt: "Shaghil Mokhak Quiz- & Scharade-Web-App" }],
           },
         ],
       },
@@ -424,10 +424,10 @@
               "Patient & case admission with 100% insurance allocation validation and ward overview",
               "HL7 communication interface with configurable destination port and message history log",
             ],
-            placeholder: "Insert KIS desktop interface (JavaFX) screenshot here",
+            cover: "assets/media/mirth_connect_cover.png",
             pdf: "KIS Documentation.pdf",
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/mirth_connect_cover.png", alt: "Mirth Connect / HL7 HIS Interoperability" }],
           },
           {
             id: "mad-machines",
@@ -469,10 +469,10 @@
               "Human-in-the-loop approval step before dispatching any application",
               "Note: Source code and screenshots live in a separate private project",
             ],
-            placeholder: "Insert workflow architecture or UI screenshot here",
+            cover: "assets/media/job_pipeline_cover.jpg",
             pdf: null,
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/job_pipeline_cover.jpg", alt: "Automated Job Application & CV Pipeline Workflow" }],
           },
           {
             id: "polar-chess",
@@ -489,10 +489,10 @@
               "Synchronized DGT LiveChess move tracking with latency calibration",
               "Note: Source code and screenshots live in a separate project",
             ],
-            placeholder: "Insert monitor or signal analysis screenshot here",
+            cover: "assets/media/polar_chess_cover.jpg",
             pdf: null,
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/polar_chess_cover.jpg", alt: "Polar H10 & DGT LiveChess Biometric Monitor" }],
           },
           {
             id: "shaghil-mokhak",
@@ -509,10 +509,10 @@
               "Supports text, image, audio, and video questions",
               "Note: Source code and screenshots live in a separate project",
             ],
-            placeholder: "Insert gameplay or admin dashboard screenshot here",
+            cover: "assets/media/shaghil_mokhak_cover.jpg",
             pdf: null,
             videos: [],
-            images: [],
+            images: [{ src: "assets/media/shaghil_mokhak_cover.jpg", alt: "Shaghil Mokhak Trivia & Charades Web App" }],
           },
         ],
       },
@@ -605,7 +605,7 @@
         const mobileMedia =
           step.mediaType === "video"
             ? `<div class="featured-step-media-mobile">
-                 <video class="lazy-video" muted playsinline controls preload="none" poster="${step.poster}" data-src="${step.src}" aria-label="${escapeHtml(step.alt)}"></video>
+                 <video class="lazy-video" autoplay loop muted playsinline preload="none" poster="${step.poster}" data-src="${step.src}" aria-label="${escapeHtml(step.alt)}"></video>
                </div>`
             : `<div class="featured-step-media-mobile">
                  <img src="${step.src}" alt="${escapeHtml(step.alt)}" loading="lazy">
@@ -721,7 +721,7 @@
       .map(
         (v) => `
         <div class="modal-media-item">
-          <video muted playsinline controls preload="none" poster="${v.poster}" aria-label="${escapeHtml(v.label)}">
+          <video autoplay loop muted playsinline poster="${v.poster}" aria-label="${escapeHtml(v.label)}">
             <source src="${v.src}" type="video/mp4">
           </video>
         </div>
@@ -767,6 +767,14 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (!prefersReducedMotion()) {
+      modal.querySelectorAll("video").forEach((v) => {
+        v.muted = true;
+        v.loop = true;
+        const p = v.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      });
+    }
     document.getElementById("modalClose").focus();
   }
 
@@ -816,10 +824,30 @@
     });
   }
 
+  function tryAutoplayVideo(video) {
+    if (!video || prefersReducedMotion()) return;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    const playNow = () => {
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+    if (video.readyState >= 2) {
+      playNow();
+    } else {
+      video.addEventListener("canplay", playNow, { once: true });
+      playNow();
+    }
+  }
+
   function loadVideoSource(video) {
     if (!video || video.dataset.loaded === "true") return;
     const src = video.dataset.src;
     if (!src) return;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
     video.addEventListener("loadedmetadata", scheduleFeaturedRefresh, { once: true });
     const source = document.createElement("source");
     source.src = src;
@@ -833,19 +861,33 @@
     if (videoObserver) videoObserver.disconnect();
     const videos = document.querySelectorAll("video.lazy-video");
     if (!("IntersectionObserver" in window)) {
-      videos.forEach(loadVideoSource);
+      videos.forEach((v) => {
+        loadVideoSource(v);
+        tryAutoplayVideo(v);
+      });
       return;
     }
     videoObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const video = entry.target;
+          const inPinnedStage = Boolean(video.closest(".featured-stage"));
           if (entry.isIntersecting) {
-            loadVideoSource(entry.target);
-            videoObserver.unobserve(entry.target);
+            loadVideoSource(video);
+            if (!inPinnedStage) {
+              tryAutoplayVideo(video);
+            } else {
+              const slide = video.closest(".featured-slide");
+              if (slide && slide.classList.contains("is-active")) {
+                tryAutoplayVideo(video);
+              }
+            }
+          } else if (!inPinnedStage && video.dataset.loaded === "true") {
+            video.pause();
           }
         });
       },
-      { rootMargin: "200px 0px" }
+      { rootMargin: "500px 0px" }
     );
     videos.forEach((v) => videoObserver.observe(v));
   }
@@ -919,6 +961,7 @@
       if (video) {
         if (active) {
           loadVideoSource(video);
+          tryAutoplayVideo(video);
         } else {
           video.pause();
         }
